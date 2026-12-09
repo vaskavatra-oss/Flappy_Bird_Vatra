@@ -51,7 +51,6 @@ namespace FlappyBird
             this.test3 = new System.Windows.Forms.Label();
             this.test4 = new System.Windows.Forms.Label();
             this.test5 = new System.Windows.Forms.Label();
-            this.test6 = new System.Windows.Forms.Label();
             this.level = new System.Windows.Forms.Label();
             this.flyby_test = new System.Windows.Forms.Label();
             this.pipescore = new System.Windows.Forms.Label();
@@ -102,7 +101,7 @@ namespace FlappyBird
             this.StartGame.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.StartGame.Font = new System.Drawing.Font("Bahnschrift", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.StartGame.ForeColor = System.Drawing.Color.Black;
-            this.StartGame.Location = new System.Drawing.Point(193, 66);
+            this.StartGame.Location = new System.Drawing.Point(193, 68);
             this.StartGame.Name = "StartGame";
             this.StartGame.Size = new System.Drawing.Size(140, 53);
             this.StartGame.TabIndex = 1;
@@ -226,6 +225,7 @@ namespace FlappyBird
             this.ExitButton.TabIndex = 3;
             this.ExitButton.Text = "Выйти";
             this.ExitButton.UseVisualStyleBackColor = false;
+            this.ExitButton.Click += new System.EventHandler(this.ExitButton_Click);
             // 
             // PlayAgain
             // 
@@ -311,16 +311,6 @@ namespace FlappyBird
             this.test5.TabIndex = 535346;
             this.test5.Text = "label1";
             // 
-            // test6
-            // 
-            this.test6.AutoSize = true;
-            this.test6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.test6.Location = new System.Drawing.Point(1397, 51);
-            this.test6.Name = "test6";
-            this.test6.Size = new System.Drawing.Size(51, 20);
-            this.test6.TabIndex = 535347;
-            this.test6.Text = "label2";
-            // 
             // level
             // 
             this.level.AutoSize = true;
@@ -359,7 +349,7 @@ namespace FlappyBird
             this.losetext.AutoSize = true;
             this.losetext.BackColor = System.Drawing.Color.Transparent;
             this.losetext.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.losetext.Location = new System.Drawing.Point(174, 40);
+            this.losetext.Location = new System.Drawing.Point(189, 40);
             this.losetext.Name = "losetext";
             this.losetext.Size = new System.Drawing.Size(169, 20);
             this.losetext.TabIndex = 535348;
@@ -375,7 +365,6 @@ namespace FlappyBird
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(534, 361);
             this.Controls.Add(this.losetext);
-            this.Controls.Add(this.test6);
             this.Controls.Add(this.flyby_test);
             this.Controls.Add(this.level);
             this.Controls.Add(this.test4);
@@ -443,7 +432,6 @@ namespace FlappyBird
         private System.Windows.Forms.Label test3;
         private System.Windows.Forms.Label test4;
         private System.Windows.Forms.Label test5;
-        private System.Windows.Forms.Label test6;
         private System.Windows.Forms.Label level;
         private System.Windows.Forms.Label flyby_test;
         private System.Windows.Forms.Label pipescore;

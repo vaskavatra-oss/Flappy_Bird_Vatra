@@ -1,1 +1,6 @@
-ru;on;58;1;Day;Bird1
+ru
+1
+50
+1
+Night
+Bird2

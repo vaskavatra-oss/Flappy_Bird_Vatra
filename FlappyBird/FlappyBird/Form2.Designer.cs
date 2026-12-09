@@ -49,11 +49,9 @@ namespace FlappyBird
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.pictureBox7 = new System.Windows.Forms.PictureBox();
-            this.rbBird1 = new System.Windows.Forms.RadioButton();
-            this.rbBird2 = new System.Windows.Forms.RadioButton();
-            this.rbBird3 = new System.Windows.Forms.RadioButton();
-            this.rbDay = new System.Windows.Forms.RadioButton();
-            this.rbNight = new System.Windows.Forms.RadioButton();
+            this.comboSkin = new System.Windows.Forms.ComboBox();
+            this.comboTheme = new System.Windows.Forms.ComboBox();
+            this.btnExit = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
@@ -70,7 +68,7 @@ namespace FlappyBird
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Bahnschrift Condensed", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(266, 21);
+            this.label1.Location = new System.Drawing.Point(388, 9);
             this.label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(97, 29);
@@ -129,7 +127,7 @@ namespace FlappyBird
             // 
             this.trackBar1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(197)))), ((int)(((byte)(207)))));
             this.trackBar1.LargeChange = 10;
-            this.trackBar1.Location = new System.Drawing.Point(139, 181);
+            this.trackBar1.Location = new System.Drawing.Point(154, 181);
             this.trackBar1.Maximum = 100;
             this.trackBar1.Name = "trackBar1";
             this.trackBar1.Size = new System.Drawing.Size(136, 45);
@@ -154,7 +152,7 @@ namespace FlappyBird
             this.dificults.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.dificults.Font = new System.Drawing.Font("Bahnschrift", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.dificults.FormattingEnabled = true;
-            this.dificults.Location = new System.Drawing.Point(141, 238);
+            this.dificults.Location = new System.Drawing.Point(154, 262);
             this.dificults.Name = "dificults";
             this.dificults.Size = new System.Drawing.Size(162, 27);
             this.dificults.TabIndex = 6;
@@ -175,7 +173,7 @@ namespace FlappyBird
             this.label5.AutoSize = true;
             this.label5.BackColor = System.Drawing.Color.Transparent;
             this.label5.Font = new System.Drawing.Font("Bahnschrift Condensed", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label5.Location = new System.Drawing.Point(12, 233);
+            this.label5.Location = new System.Drawing.Point(12, 260);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(97, 29);
             this.label5.TabIndex = 1;
@@ -189,7 +187,7 @@ namespace FlappyBird
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Bahnschrift", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button1.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.button1.Location = new System.Drawing.Point(503, 335);
+            this.button1.Location = new System.Drawing.Point(663, 421);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(182, 41);
             this.button1.TabIndex = 7;
@@ -203,7 +201,7 @@ namespace FlappyBird
             this.pictureBox1.BackgroundImage = global::FlappyBird.Properties.Resources.audio_min;
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pictureBox1.Image = global::FlappyBird.Properties.Resources.audio_min;
-            this.pictureBox1.Location = new System.Drawing.Point(110, 191);
+            this.pictureBox1.Location = new System.Drawing.Point(125, 191);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(23, 23);
             this.pictureBox1.TabIndex = 8;
@@ -215,7 +213,7 @@ namespace FlappyBird
             this.pictureBox2.BackgroundImage = global::FlappyBird.Properties.Resources.audio_max;
             this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pictureBox2.Image = global::FlappyBird.Properties.Resources.audio_max;
-            this.pictureBox2.Location = new System.Drawing.Point(271, 191);
+            this.pictureBox2.Location = new System.Drawing.Point(296, 191);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(23, 23);
             this.pictureBox2.TabIndex = 8;
@@ -229,7 +227,7 @@ namespace FlappyBird
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button2.Font = new System.Drawing.Font("Bahnschrift", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button2.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.button2.Location = new System.Drawing.Point(337, 335);
+            this.button2.Location = new System.Drawing.Point(497, 421);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(148, 41);
             this.button2.TabIndex = 7;
@@ -251,9 +249,9 @@ namespace FlappyBird
             // 
             this.pictureBox4.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox4.Image = global::FlappyBird.Properties.Resources.redbird_downflap;
-            this.pictureBox4.Location = new System.Drawing.Point(531, 60);
+            this.pictureBox4.Location = new System.Drawing.Point(428, 130);
             this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(50, 45);
+            this.pictureBox4.Size = new System.Drawing.Size(57, 45);
             this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox4.TabIndex = 10;
             this.pictureBox4.TabStop = false;
@@ -262,9 +260,9 @@ namespace FlappyBird
             // 
             this.pictureBox5.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox5.Image = global::FlappyBird.Properties.Resources.bluebird_downflap1;
-            this.pictureBox5.Location = new System.Drawing.Point(620, 60);
+            this.pictureBox5.Location = new System.Drawing.Point(428, 191);
             this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(50, 45);
+            this.pictureBox5.Size = new System.Drawing.Size(57, 45);
             this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox5.TabIndex = 11;
             this.pictureBox5.TabStop = false;
@@ -272,9 +270,9 @@ namespace FlappyBird
             // pictureBox6
             // 
             this.pictureBox6.Image = global::FlappyBird.Properties.Resources.background_day;
-            this.pictureBox6.Location = new System.Drawing.Point(428, 191);
+            this.pictureBox6.Location = new System.Drawing.Point(555, 60);
             this.pictureBox6.Name = "pictureBox6";
-            this.pictureBox6.Size = new System.Drawing.Size(103, 110);
+            this.pictureBox6.Size = new System.Drawing.Size(129, 178);
             this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox6.TabIndex = 12;
             this.pictureBox6.TabStop = false;
@@ -282,74 +280,56 @@ namespace FlappyBird
             // pictureBox7
             // 
             this.pictureBox7.Image = global::FlappyBird.Properties.Resources.background_night;
-            this.pictureBox7.Location = new System.Drawing.Point(566, 191);
+            this.pictureBox7.Location = new System.Drawing.Point(721, 60);
             this.pictureBox7.Name = "pictureBox7";
-            this.pictureBox7.Size = new System.Drawing.Size(104, 110);
+            this.pictureBox7.Size = new System.Drawing.Size(124, 178);
             this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox7.TabIndex = 13;
             this.pictureBox7.TabStop = false;
             // 
-            // rbBird1
+            // comboSkin
             // 
-            this.rbBird1.AutoSize = true;
-            this.rbBird1.BackColor = System.Drawing.Color.Transparent;
-            this.rbBird1.Checked = true;
-            this.rbBird1.Font = new System.Drawing.Font("Bahnschrift", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.rbBird1.Location = new System.Drawing.Point(428, 111);
-            this.rbBird1.Name = "rbBird1";
-            this.rbBird1.Size = new System.Drawing.Size(61, 20);
-            this.rbBird1.TabIndex = 14;
-            this.rbBird1.TabStop = true;
-            this.rbBird1.Text = "Скин 1";
-            this.rbBird1.UseVisualStyleBackColor = false;
+            this.comboSkin.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboSkin.Font = new System.Drawing.Font("Bahnschrift", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.comboSkin.FormattingEnabled = true;
+            this.comboSkin.Items.AddRange(new object[] {
+            "Желтая",
+            "Красная",
+            "Синяя"});
+            this.comboSkin.Location = new System.Drawing.Point(393, 262);
+            this.comboSkin.Name = "comboSkin";
+            this.comboSkin.Size = new System.Drawing.Size(121, 27);
+            this.comboSkin.TabIndex = 14;
             // 
-            // rbBird2
+            // comboTheme
             // 
-            this.rbBird2.AutoSize = true;
-            this.rbBird2.BackColor = System.Drawing.Color.Transparent;
-            this.rbBird2.Font = new System.Drawing.Font("Bahnschrift", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.rbBird2.Location = new System.Drawing.Point(524, 111);
-            this.rbBird2.Name = "rbBird2";
-            this.rbBird2.Size = new System.Drawing.Size(64, 20);
-            this.rbBird2.TabIndex = 15;
-            this.rbBird2.Text = "Скин 2";
-            this.rbBird2.UseVisualStyleBackColor = false;
+            this.comboTheme.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboTheme.Font = new System.Drawing.Font("Bahnschrift", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.comboTheme.FormattingEnabled = true;
+            this.comboTheme.Items.AddRange(new object[] {
+            "День",
+            "Ночь"});
+            this.comboTheme.Location = new System.Drawing.Point(555, 262);
+            this.comboTheme.Name = "comboTheme";
+            this.comboTheme.Size = new System.Drawing.Size(290, 27);
+            this.comboTheme.TabIndex = 15;
             // 
-            // rbBird3
+            // btnExit
             // 
-            this.rbBird3.AutoSize = true;
-            this.rbBird3.BackColor = System.Drawing.Color.Transparent;
-            this.rbBird3.Font = new System.Drawing.Font("Bahnschrift", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.rbBird3.Location = new System.Drawing.Point(613, 111);
-            this.rbBird3.Name = "rbBird3";
-            this.rbBird3.Size = new System.Drawing.Size(64, 20);
-            this.rbBird3.TabIndex = 16;
-            this.rbBird3.Text = "Скин 3";
-            this.rbBird3.UseVisualStyleBackColor = false;
-            // 
-            // rbDay
-            // 
-            this.rbDay.AutoSize = true;
-            this.rbDay.BackColor = System.Drawing.Color.Transparent;
-            this.rbDay.Font = new System.Drawing.Font("Bahnschrift", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.rbDay.Location = new System.Drawing.Point(449, 166);
-            this.rbDay.Name = "rbDay";
-            this.rbDay.Size = new System.Drawing.Size(55, 20);
-            this.rbDay.TabIndex = 17;
-            this.rbDay.Text = "День";
-            this.rbDay.UseVisualStyleBackColor = false;
-            // 
-            // rbNight
-            // 
-            this.rbNight.AutoSize = true;
-            this.rbNight.BackColor = System.Drawing.Color.Transparent;
-            this.rbNight.Font = new System.Drawing.Font("Bahnschrift", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.rbNight.Location = new System.Drawing.Point(590, 166);
-            this.rbNight.Name = "rbNight";
-            this.rbNight.Size = new System.Drawing.Size(55, 20);
-            this.rbNight.TabIndex = 18;
-            this.rbNight.Text = "Ночь";
-            this.rbNight.UseVisualStyleBackColor = false;
+            this.btnExit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
+            this.btnExit.BackgroundImage = global::FlappyBird.Properties.Resources.fb_button_bg;
+            this.btnExit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExit.Font = new System.Drawing.Font("Bahnschrift", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnExit.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.btnExit.Location = new System.Drawing.Point(8, 421);
+            this.btnExit.Name = "btnExit";
+            this.btnExit.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.btnExit.Size = new System.Drawing.Size(128, 41);
+            this.btnExit.TabIndex = 16;
+            this.btnExit.Text = "Выйти";
+            this.btnExit.UseVisualStyleBackColor = false;
+            this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
             // Form2
             // 
@@ -357,12 +337,10 @@ namespace FlappyBird
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::FlappyBird.Properties.Resources.flappy_bird_bg1;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(697, 388);
-            this.Controls.Add(this.rbDay);
-            this.Controls.Add(this.rbNight);
-            this.Controls.Add(this.rbBird3);
-            this.Controls.Add(this.rbBird2);
-            this.Controls.Add(this.rbBird1);
+            this.ClientSize = new System.Drawing.Size(857, 474);
+            this.Controls.Add(this.btnExit);
+            this.Controls.Add(this.comboTheme);
+            this.Controls.Add(this.comboSkin);
             this.Controls.Add(this.pictureBox7);
             this.Controls.Add(this.pictureBox6);
             this.Controls.Add(this.pictureBox5);
@@ -424,10 +402,8 @@ namespace FlappyBird
         private System.Windows.Forms.PictureBox pictureBox5;
         private System.Windows.Forms.PictureBox pictureBox6;
         private System.Windows.Forms.PictureBox pictureBox7;
-        private System.Windows.Forms.RadioButton rbBird1;
-        private System.Windows.Forms.RadioButton rbBird2;
-        private System.Windows.Forms.RadioButton rbBird3;
-        private System.Windows.Forms.RadioButton rbDay;
-        private System.Windows.Forms.RadioButton rbNight;
+        private System.Windows.Forms.ComboBox comboSkin;
+        private System.Windows.Forms.ComboBox comboTheme;
+        private System.Windows.Forms.Button btnExit;
     }
 }

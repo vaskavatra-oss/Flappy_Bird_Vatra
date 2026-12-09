@@ -1,6 +1,6 @@
-en
+ru
 1
-0
+10
 1
 Night
-Bird1
+Bird2

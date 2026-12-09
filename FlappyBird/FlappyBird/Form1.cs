@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.IO;
+using System.Linq; // Важно для чтения файла без пустых строк
 using System.Windows.Forms;
 using WMPLib;
 
@@ -8,17 +9,11 @@ namespace FlappyBird
 {
     public partial class Form1 : Form
     {
-        // --- МУЗЫКА ---
         WindowsMediaPlayer wmp = new WindowsMediaPlayer();
-
-        // --- МАССИВЫ СЛОЖНОСТИ ---
         static int[] difficults = { -60, -200, 1, -9, 350, -10, -250, 1, -9, 325, 0, -200, 1, -9, 300 };
-
-        // --- ТЕКСТЫ ПОРАЖЕНИЯ ---
         static string[] losetextes_ru = { "Эх, неудача!", "Не повезло!", "С кем не бывает", "Не беда, прорвёмся", "Такова жизнь", "Это судьба!", "Ошибки - часть пути!" };
         static string[] losetextes_en = { "Nice try", "Unluck", "Well, that's life", "Better luck next time!", "Not your lucky day!" };
 
-        // --- ПЕРЕМЕННЫЕ ИГРЫ ---
         int gravityspeed = 1;
         int jumpspeed = -9;
         int birdvelocity = 0;
@@ -28,7 +23,6 @@ namespace FlappyBird
         int pipescorer = 0;
         bool score_count = true;
 
-        // --- НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ НАСТРОЕК ---
         string language = "ru";
         bool Switch_Music = true;
         int Volume_Music = 50;
@@ -36,49 +30,48 @@ namespace FlappyBird
         int flyby = 350;
         int min_height = difficults[0];
         int max_height = difficults[1];
-        int selectedSkin = 1; // 1, 2 или 3
+        int selectedSkin = 1;
 
         public Form1()
         {
             InitializeComponent();
-            ApplySettings(); // Загружаем настройки при старте
+            ApplySettings();
         }
-        // 1. ЧТЕНИЕ НАСТРОЕК (День/Ночь и Скин)
+
+        // =========================================================
+        // 1. ЧТЕНИЕ НАСТРОЕК (Усиленная защита от пустых строк)
+        // =========================================================
         private void ApplySettings()
         {
+            string theme = "Day";
+
             try
             {
                 if (File.Exists("cfg.txt"))
                 {
-                    string[] lines = File.ReadAllLines("cfg.txt");
+                    // Читаем все строки и убираем пустые
+                    string[] lines = File.ReadAllLines("cfg.txt")
+                                        .Where(l => !string.IsNullOrWhiteSpace(l))
+                                        .ToArray();
 
-                    // Читаем то, что есть, не вызывая ошибок
-                    if (lines.Length > 0) language = lines[0];
-                    if (lines.Length > 1) Switch_Music = (lines[1] == "1" || lines[1] == "on");
-                    if (lines.Length > 2 && int.TryParse(lines[2], out int vol)) Volume_Music = vol;
-                    if (lines.Length > 3 && int.TryParse(lines[3], out int diff)) Difficult = diff;
+                    if (lines.Length > 0) language = lines[0].Trim();
+                    if (lines.Length > 1) Switch_Music = (lines[1].Trim() == "1" || lines[1].Trim() == "on");
+                    if (lines.Length > 2 && int.TryParse(lines[2].Trim(), out int vol)) Volume_Music = vol;
+                    if (lines.Length > 3 && int.TryParse(lines[3].Trim(), out int diff)) Difficult = diff;
+                    if (lines.Length > 4) theme = lines[4].Trim();
 
-                    // Читаем День/Ночь
-                    if (lines.Length > 4)
-                    {
-                        if (lines[4] == "Night")
-                            this.BackColor = Color.FromArgb(20, 24, 50); // Темный фон
-                        else
-                            this.BackColor = Color.FromArgb(78, 192, 202); // Голубой день
-                    }
-
-                    // Читаем Скин
                     if (lines.Length > 5)
                     {
-                        if (lines[5] == "Bird2") selectedSkin = 2;
-                        else if (lines[5] == "Bird3") selectedSkin = 3;
+                        string skinLine = lines[5].Trim();
+                        if (skinLine == "Bird2") selectedSkin = 2;
+                        else if (skinLine == "Bird3") selectedSkin = 3;
                         else selectedSkin = 1;
                     }
                 }
             }
-            catch { /* Игнорируем ошибки, если файл пуст или не читается */ }
+            catch { }
 
-            // Применяем язык кнопок
+            // Язык кнопок
             if (language == "ru")
             {
                 StartGame.Text = "Играть"; SettingsButton.Text = "Настройки";
@@ -90,7 +83,23 @@ namespace FlappyBird
                 ExitButton.Text = "Exit"; PlayAgain.Text = "Play again"; menu.Text = "Menu";
             }
 
-            // Применяем музыку
+            // --- СМЕНА ДНЯ / НОЧИ (Используем ваши файлы bg1 и bg2) ---
+            try
+            {
+                if (theme == "Night")
+                {
+                    this.BackgroundImage = Image.FromFile("flappy-bird-bg2.png"); // Ночной фон
+                    this.BackgroundImageLayout = ImageLayout.Stretch;
+                }
+                else
+                {
+                    this.BackgroundImage = Image.FromFile("flappy-bird-bg1.png"); // Дневной фон
+                    this.BackgroundImageLayout = ImageLayout.Stretch;
+                }
+            }
+            catch { }
+
+            // Музыка
             try
             {
                 if (Switch_Music && Volume_Music > 0)
@@ -109,26 +118,18 @@ namespace FlappyBird
         // =========================================================
         private void gametimer_Tick(object sender, EventArgs e)
         {
-            // Движение земли
             fb_ground.Left -= groundspeed;
             if (fb_ground.Left < -200) fb_ground.Left = -5;
-
-            // Физика птички
             fb_bird.Top += gravityspeed;
-
-            // Двигаем трубы
             fb_pipeup.Left -= groundspeed; fb_pipedown.Left -= groundspeed;
             fb_pipeup2.Left -= groundspeed; fb_pipedown2.Left -= groundspeed;
             fb_pipeup3.Left -= groundspeed; fb_pipedown3.Left -= groundspeed;
 
             Random rand = new Random();
-
-            // Сложность
             if (Difficult == 1) { min_height = difficults[5]; max_height = difficults[6]; flyby = difficults[4]; level.Text = Difficult.ToString(); }
             else if (Difficult == 2) { min_height = difficults[8]; max_height = difficults[9]; flyby = difficults[7]; level.Text = Difficult.ToString(); }
             else if (Difficult == 3) { min_height = difficults[10]; max_height = difficults[11]; flyby = difficults[14]; level.Text = Difficult.ToString(); }
 
-            // Респавн труб
             if (fb_pipeup.Left < -80)
             {
                 int random_pipes_height = rand.Next(max_height, min_height);
@@ -151,7 +152,6 @@ namespace FlappyBird
                 pipescorer++; pipescore.Text = $"{pipescorer}"; score_count = true;
             }
 
-            // Подсчет очков
             if (fb_pipedown.Left <= 35 || fb_pipedown2.Left <= 35 || fb_pipedown3.Left <= 35)
             {
                 if (score_count)
@@ -160,12 +160,10 @@ namespace FlappyBird
                 }
             }
 
-            // Гравитация и потолок
             fb_bird.Top += birdvelocity;
             birdvelocity += gravityspeed;
             if (fb_bird.Top < 0) { fb_bird.Top = 0; birdvelocity = 0; }
 
-            // Столкновение с землей
             if (fb_bird.Top + fb_bird.Height > fb_ground.Top)
             {
                 fb_bird.Top = fb_ground.Top - fb_bird.Height;
@@ -175,7 +173,6 @@ namespace FlappyBird
                     losetext.Visible = true;
                     if (language == "ru") losetext.Text = $"{losetextes_ru[rand.Next(0, losetextes_ru.Length)]}";
                     else if (language == "en") losetext.Text = $"{losetextes_en[rand.Next(0, losetextes_en.Length)]}";
-
                     PlayAgain.Visible = true; PlayAgain.Enabled = true;
                     menu.Enabled = true; menu.Visible = true;
                 }
@@ -204,29 +201,27 @@ namespace FlappyBird
             if (game_score > 50) groundspeed = 6;
             if (game_score > 100) groundspeed = 7;
 
-            BidrJump(); // Смена картинки птицы
+            BidrJump();
         }
 
         // =========================================================
-        // 3. СМЕНА КАРТИНКИ ПТИЦЫ (С УЧЕТОМ СКИНА)
+        // 3. СМЕНА КАРТИНКИ ПТИЦЫ (С ВАШИМИ ТОЧНЫМИ НАЗВАНИЯМИ)
         // =========================================================
         private void BidrJump()
         {
-            // Подставляем префикс в зависимости от выбранного скина
             string prefix = "bird";
-            if (selectedSkin == 2) prefix = "bird2";
-            if (selectedSkin == 3) prefix = "bird3";
+            if (selectedSkin == 2) prefix = "redbird";
+            if (selectedSkin == 3) prefix = "bluebird";
 
             try
             {
-                if (birdvelocity < -5)
-                    fb_bird.Image = Image.FromFile($"{prefix}_up.png");
-                else if (birdvelocity > 5)
-                    fb_bird.Image = Image.FromFile($"{prefix}_down.png");
+                // Используем названия из вашей папки: -upflap и -downflap
+                if (birdvelocity < 0)
+                    fb_bird.Image = Image.FromFile($"{prefix}-up.png");
                 else
-                    fb_bird.Image = Image.FromFile($"{prefix}.png");
+                    fb_bird.Image = Image.FromFile($"{prefix}-down.png");
             }
-            catch { /* Если картинок нет, игра не вылетает */ }
+            catch { }
         }
 
         // =========================================================
@@ -247,6 +242,7 @@ namespace FlappyBird
         // =========================================================
         private void StartGame_Click(object sender, EventArgs e)
         {
+            ApplySettings(); // Принудительно читаем настройки
             game_score = 0; Gamestarted = true; Random rand = new Random();
             score.Text = Convert.ToString(game_score);
             PlayAgain.Visible = false; PlayAgain.Enabled = false;
@@ -304,7 +300,8 @@ namespace FlappyBird
             PlayAgain.Enabled = false; PlayAgain.Visible = false;
         }
 
-        private void Exitbutton_Click(object sender, EventArgs e)
+        // ИСПРАВЛЕННАЯ КНОПКА ВЫХОДА
+        private void ExitButton_Click(object sender, EventArgs e)
         {
             if (language == "ru")
             {
@@ -320,6 +317,7 @@ namespace FlappyBird
 
         private void PlayAgain_Click(object sender, EventArgs e)
         {
+            ApplySettings();
             losetext.Visible = false; Gamestarted = true;
             Random rand = new Random();
             game_score = 0; score.Text = Convert.ToString(game_score);
@@ -362,9 +360,8 @@ namespace FlappyBird
             OnKeyDown(new KeyEventArgs(Keys.Space));
         }
 
-        private void Game_Score_Check(int score)
-        {
-            // Оставили как было
-        }
+        private void Game_Score_Check(int score) { }
+
+
     }
 }
