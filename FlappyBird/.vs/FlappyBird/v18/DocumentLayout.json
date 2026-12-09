@@ -1,0 +1,124 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\flappybird\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|solutionrelative:flappybird\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|d:\\flappy_bird_vatra\\flappybird-20261208t180740z-1-001\\flappybird\\flappybird\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|solutionrelative:flappybird\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|d:\\flappy_bird_vatra\\flappybird-20261208t180740z-1-001\\flappybird\\flappybird\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|solutionrelative:flappybird\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|d:\\flappy_bird_vatra\\flappybird-20261208t180740z-1-001\\flappybird\\flappybird\\form2.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|solutionrelative:flappybird\\form2.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\flappybird\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|solutionrelative:flappybird\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|d:\\flappy_bird_vatra\\flappybird-20261208t180740z-1-001\\flappybird\\flappybird\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{450AD792-9BEF-423A-8F16-62BEFABF2678}|FlappyBird\\FlappyBird.csproj|solutionrelative:flappybird\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Form2.Designer.cs",
+              "DocumentMoniker": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form2.Designer.cs",
+              "RelativeDocumentMoniker": "FlappyBird\\Form2.Designer.cs",
+              "ToolTip": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form2.Designer.cs",
+              "RelativeToolTip": "FlappyBird\\Form2.Designer.cs",
+              "ViewState": "AgIAAHIBAAAAAAAAAAAmwIcBAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T12:56:58.862Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Form2.cs",
+              "DocumentMoniker": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form2.cs",
+              "RelativeDocumentMoniker": "FlappyBird\\Form2.cs",
+              "ToolTip": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form2.cs",
+              "RelativeToolTip": "FlappyBird\\Form2.cs",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAEwHYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T12:56:20.091Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form1.cs",
+              "RelativeDocumentMoniker": "FlappyBird\\Form1.cs",
+              "ToolTip": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form1.cs",
+              "RelativeToolTip": "FlappyBird\\Form1.cs",
+              "ViewState": "AgIAAFcBAAAAAAAAAAAvwGwBAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T10:38:41.447Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Form2.cs [Design]",
+              "DocumentMoniker": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form2.cs",
+              "RelativeDocumentMoniker": "FlappyBird\\Form2.cs",
+              "ToolTip": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form2.cs [Design]",
+              "RelativeToolTip": "FlappyBird\\Form2.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T09:33:20.599Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Form1.Designer.cs",
+              "DocumentMoniker": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form1.Designer.cs",
+              "RelativeDocumentMoniker": "FlappyBird\\Form1.Designer.cs",
+              "ToolTip": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form1.Designer.cs",
+              "RelativeToolTip": "FlappyBird\\Form1.Designer.cs",
+              "ViewState": "AgIAAIEBAAAAAAAAAAAcwJkBAABfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T12:51:22.024Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form1.cs",
+              "RelativeDocumentMoniker": "FlappyBird\\Form1.cs",
+              "ToolTip": "D:\\Flappy_Bird_Vatra\\FlappyBird-20261208T180740Z-1-001\\FlappyBird\\FlappyBird\\Form1.cs [Design]",
+              "RelativeToolTip": "FlappyBird\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T09:33:19.942Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+C:\Users\Антон\Desktop\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+C:\Users\Антон\Desktop\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+C:\Users\Антон\Desktop\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+C:\Users\Антон\Desktop\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+C:\Users\Антон\Desktop\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+C:\Users\Антон\Desktop\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+C:\Users\Антон\Desktop\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+D:\Мосягин ИС-22Б\Учебная практика\0.0.2\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+D:\Мосягин ИС-22Б\Учебная практика\0.0.2\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\Учебная практика\0.0.2\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+D:\Мосягин ИС-22Б\Учебная практика\0.0.2\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+D:\Мосягин ИС-22Б\Учебная практика\0.0.2\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+D:\Мосягин ИС-22Б\Учебная практика\0.0.2\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+D:\Мосягин ИС-22Б\Учебная практика\0.0.2\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+D:\Мосягин ИС-22Б\Учебная практика\0.0.2\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+D:\Мосягин ИС-22Б\Учебная практика\0.0.2\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\Учебная практика\0.0.2\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\0.0.3\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+C:\Users\Антон\Desktop\0.0.3\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+C:\Users\Антон\Desktop\0.0.3\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+C:\Users\Антон\Desktop\0.0.3\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+C:\Users\Антон\Desktop\0.0.3\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+C:\Users\Антон\Desktop\0.0.3\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\0.0.3\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\0.0.3\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+C:\Users\Антон\Desktop\0.0.3\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\0.0.3\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\0.0.3\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+D:\Мосягин ИС-22Б\Учебная практика\0.1\0.1\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+D:\Мосягин ИС-22Б\Учебная практика\0.1\0.1\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\Учебная практика\0.1\0.1\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+D:\Мосягин ИС-22Б\Учебная практика\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+D:\Мосягин ИС-22Б\Учебная практика\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+D:\Мосягин ИС-22Б\Учебная практика\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+D:\Мосягин ИС-22Б\Учебная практика\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+D:\Мосягин ИС-22Б\Учебная практика\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+D:\Мосягин ИС-22Б\Учебная практика\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+D:\Мосягин ИС-22Б\Учебная практика\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\Учебная практика\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\0.2\0.1\0.1\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+C:\Users\Антон\Desktop\0.2\0.1\0.1\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\0.2\0.1\0.1\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\0.2\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+C:\Users\Антон\Desktop\0.2\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+C:\Users\Антон\Desktop\0.2\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+C:\Users\Антон\Desktop\0.2\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+C:\Users\Антон\Desktop\0.2\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+C:\Users\Антон\Desktop\0.2\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+C:\Users\Антон\Desktop\0.2\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\0.2\0.1\0.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\obj\Debug\Interop.WMPLib.dll
+D:\Мосягин ИС-22Б\0.3.1\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\obj\Debug\Interop.WMPLib.dll
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\0.3.1 — копия\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\Interop.WMPLib.dll
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\Interop.WMPLib.dll
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+D:\Мосягин ИС-22Б\0.5\0.4\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+D:\Мосягин ИС-22Б\Учебная практика\0.6\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\obj\Debug\Interop.WMPLib.dll
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\0.7\уч практика\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\obj\Debug\Interop.WMPLib.dll
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+C:\Users\Антон\Desktop\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+D:\МосягинИС-22Б\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+C:\Users\student247\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+C:\Users\student247\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+C:\Users\student247\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+C:\Users\student247\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+C:\Users\student247\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+C:\Users\student247\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+C:\Users\student247\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+C:\Users\student247\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+C:\Users\student247\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\Interop.WMPLib.dll
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+C:\Users\android243\Desktop\0.9\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\Interop.WMPLib.dll
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+C:\Users\12345\Downloads\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe.config
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\bin\Debug\FlappyBird.exe
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\bin\Debug\FlappyBird.pdb
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.AssemblyReference.cache
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\Interop.WMPLib.dll
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.ResolveComReference.cache
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form1.resources
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Form2.resources
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.Properties.Resources.resources
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.GenerateResource.cache
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.csproj.CoreCompileInputs.cache
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.exe
+D:\Flappy_Bird_Vatra\FlappyBird-20261208T180740Z-1-001\FlappyBird\FlappyBird\obj\Debug\FlappyBird.pdb
