@@ -131,5 +131,10 @@ namespace FlappyBird
             // а 1-я форма (Меню) остается открытой и появляется снова.
             this.Close();
         }
+
+        private void Form2_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

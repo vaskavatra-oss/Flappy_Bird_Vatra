@@ -7,13 +7,13 @@ using WMPLib;
 
 namespace FlappyBird
 {
-   /// <summary>
-   /// Подключаемся к форме
-   /// </summary>
     public partial class Form1 : Form
     {
         WindowsMediaPlayer wmp = new WindowsMediaPlayer();
+
+        // ВОЗВРАЩЕН ИСХОДНЫЙ МАССИВ (как было у вас изначально)
         static int[] difficults = { -60, -200, 1, -9, 350, -10, -250, 1, -9, 325, 0, -200, 1, -9, 300 };
+
         static string[] losetextes_ru = { "Эх, неудача!", "Не повезло!", "С кем не бывает", "Не беда, прорвёмся", "Такова жизнь", "Это судьба!", "Ошибки - часть пути!" };
         static string[] losetextes_en = { "Nice try", "Unluck", "Well, that's life", "Better luck next time!", "Not your lucky day!" };
 
@@ -35,15 +35,14 @@ namespace FlappyBird
         int max_height = difficults[1];
         int selectedSkin = 1;
 
+        bool coin_active = false; // Для монетки
+
         public Form1()
         {
             InitializeComponent();
             ApplySettings();
         }
 
-        // =========================================================
-        // 1. ЧТЕНИЕ НАСТРОЕК (Усиленная защита от пустых строк)
-        // =========================================================
         private void ApplySettings()
         {
             string theme = "Day";
@@ -52,7 +51,6 @@ namespace FlappyBird
             {
                 if (File.Exists("cfg.txt"))
                 {
-                    // Читаем все строки и убираем пустые
                     string[] lines = File.ReadAllLines("cfg.txt")
                                         .Where(l => !string.IsNullOrWhiteSpace(l))
                                         .ToArray();
@@ -74,7 +72,6 @@ namespace FlappyBird
             }
             catch { }
 
-            // Язык кнопок
             if (language == "ru")
             {
                 StartGame.Text = "Играть"; SettingsButton.Text = "Настройки";
@@ -86,23 +83,21 @@ namespace FlappyBird
                 ExitButton.Text = "Exit"; PlayAgain.Text = "Play again"; menu.Text = "Menu";
             }
 
-            // --- СМЕНА ДНЯ / НОЧИ (Используем ваши файлы bg1 и bg2) ---
             try
             {
                 if (theme == "Night")
                 {
-                    this.BackgroundImage = Image.FromFile("flappy-bird-bg2.png"); // Ночной фон
+                    this.BackgroundImage = Image.FromFile("flappy-bird-bg2.png");
                     this.BackgroundImageLayout = ImageLayout.Stretch;
                 }
                 else
                 {
-                    this.BackgroundImage = Image.FromFile("flappy-bird-bg1.png"); // Дневной фон
+                    this.BackgroundImage = Image.FromFile("flappy-bird-bg1.png");
                     this.BackgroundImageLayout = ImageLayout.Stretch;
                 }
             }
             catch { }
 
-            // Музыка
             try
             {
                 if (Switch_Music && Volume_Music > 0)
@@ -116,29 +111,56 @@ namespace FlappyBird
             catch { }
         }
 
-        // =========================================================
-        // 2. ТАЙМЕР ИГРЫ
-        // =========================================================
         private void gametimer_Tick(object sender, EventArgs e)
         {
             fb_ground.Left -= groundspeed;
             if (fb_ground.Left < -200) fb_ground.Left = -5;
             fb_bird.Top += gravityspeed;
+
             fb_pipeup.Left -= groundspeed; fb_pipedown.Left -= groundspeed;
             fb_pipeup2.Left -= groundspeed; fb_pipedown2.Left -= groundspeed;
             fb_pipeup3.Left -= groundspeed; fb_pipedown3.Left -= groundspeed;
 
+            // ЛОГИКА МОНЕТКИ
+            if (coin_active)
+            {
+                pb_coin.Left -= groundspeed;
+                if (fb_bird.Bounds.IntersectsWith(pb_coin.Bounds))
+                {
+                    coin_active = false;
+                    pb_coin.Visible = false;
+                    game_score += 5;
+                    score.Text = Convert.ToString(game_score);
+                }
+                if (pb_coin.Left < -50)
+                {
+                    coin_active = false;
+                    pb_coin.Visible = false;
+                }
+            }
+
             Random rand = new Random();
+
             if (Difficult == 1) { min_height = difficults[5]; max_height = difficults[6]; flyby = difficults[4]; level.Text = Difficult.ToString(); }
             else if (Difficult == 2) { min_height = difficults[8]; max_height = difficults[9]; flyby = difficults[7]; level.Text = Difficult.ToString(); }
             else if (Difficult == 3) { min_height = difficults[10]; max_height = difficults[11]; flyby = difficults[14]; level.Text = Difficult.ToString(); }
 
+            // ВОЗВРАЩЕНА СТАРАЯ ЛОГИКА СПАВНА (как было изначально)
             if (fb_pipeup.Left < -80)
             {
                 int random_pipes_height = rand.Next(max_height, min_height);
                 fb_pipeup.Left = 600; fb_pipeup.Top = random_pipes_height;
                 fb_pipedown.Left = 600; fb_pipedown.Top = random_pipes_height + flyby;
                 pipescorer++; pipescore.Text = $"{pipescorer}"; score_count = true;
+
+                // Спавн монетки
+                if (!coin_active)
+                {
+                    pb_coin.Top = random_pipes_height + (flyby / 2) - 15;
+                    pb_coin.Left = 600;
+                    pb_coin.Visible = true;
+                    coin_active = true;
+                }
             }
             if (fb_pipeup2.Left < -80)
             {
@@ -183,7 +205,6 @@ namespace FlappyBird
                 Game_Score_Check(game_score);
             }
 
-            // Столкновение с трубами
             if (fb_bird.Bounds.IntersectsWith(fb_pipedown.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipedown2.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipedown3.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup2.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup3.Bounds))
             {
                 birdvelocity = 0; groundspeed = 0; gametimer.Stop();
@@ -192,7 +213,6 @@ namespace FlappyBird
                     losetext.Visible = true;
                     if (language == "ru") losetext.Text = $"{losetextes_ru[rand.Next(0, losetextes_ru.Length)]}";
                     else if (language == "en") losetext.Text = $"{losetextes_en[rand.Next(0, losetextes_en.Length)]}";
-
                     PlayAgain.Visible = true; PlayAgain.Enabled = true;
                     menu.Enabled = true; menu.Visible = true;
                 }
@@ -200,16 +220,12 @@ namespace FlappyBird
                 Game_Score_Check(game_score);
             }
 
-            // Ускорение игры
             if (game_score > 50) groundspeed = 6;
             if (game_score > 100) groundspeed = 7;
 
             BidrJump();
         }
 
-        // =========================================================
-        // 3. СМЕНА КАРТИНКИ ПТИЦЫ (С ВАШИМИ ТОЧНЫМИ НАЗВАНИЯМИ)
-        // =========================================================
         private void BidrJump()
         {
             string prefix = "bird";
@@ -218,7 +234,6 @@ namespace FlappyBird
 
             try
             {
-                // Используем названия из вашей папки: -upflap и -downflap
                 if (birdvelocity < 0)
                     fb_bird.Image = Image.FromFile($"{prefix}-up.png");
                 else
@@ -227,9 +242,6 @@ namespace FlappyBird
             catch { }
         }
 
-        // =========================================================
-        // 4. УПРАВЛЕНИЕ
-        // =========================================================
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Space) birdvelocity = jumpspeed;
@@ -240,12 +252,9 @@ namespace FlappyBird
             if (e.Button == MouseButtons.Left && Gamestarted == true) birdvelocity = jumpspeed;
         }
 
-        // =========================================================
-        // 5. КНОПКИ
-        // =========================================================
         private void StartGame_Click(object sender, EventArgs e)
         {
-            ApplySettings(); // Принудительно читаем настройки
+            ApplySettings();
             game_score = 0; Gamestarted = true; Random rand = new Random();
             score.Text = Convert.ToString(game_score);
             PlayAgain.Visible = false; PlayAgain.Enabled = false;
@@ -259,6 +268,10 @@ namespace FlappyBird
             this.Focus(); SettingsButton.Visible = false; ExitButton.Visible = false;
             score.Visible = true;
 
+            pb_coin.Visible = false;
+            coin_active = false;
+
+            // ВОЗВРАЩЕНЫ СТАРЫЕ КООРДИНАТЫ
             fb_pipedown.Left = 828; fb_pipedown2.Left = 1057; fb_pipedown3.Left = 1282;
             fb_pipeup.Left = 828; fb_pipeup2.Left = 1057; fb_pipeup3.Left = 1282;
 
@@ -301,9 +314,11 @@ namespace FlappyBird
             ExitButton.Visible = true; ExitButton.Enabled = true;
             menu.Visible = false; menu.Enabled = false;
             PlayAgain.Enabled = false; PlayAgain.Visible = false;
+
+            pb_coin.Visible = false;
+            coin_active = false;
         }
 
-        // ИСПРАВЛЕННАЯ КНОПКА ВЫХОДА
         private void ExitButton_Click(object sender, EventArgs e)
         {
             if (language == "ru")
@@ -335,6 +350,9 @@ namespace FlappyBird
             SettingsButton.Visible = false; ExitButton.Visible = false;
             score.Visible = true;
 
+            pb_coin.Visible = false;
+            coin_active = false;
+
             fb_pipedown.Left = 828; fb_pipedown2.Left = 1057; fb_pipedown3.Left = 1282;
             fb_pipeup.Left = 828; fb_pipeup2.Left = 1057; fb_pipeup3.Left = 1282;
 
@@ -364,7 +382,5 @@ namespace FlappyBird
         }
 
         private void Game_Score_Check(int score) { }
-
-
     }
 }
