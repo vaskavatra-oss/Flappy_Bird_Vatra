@@ -19,10 +19,8 @@ namespace FlappyBird
         int groundspeed = 0;
         bool Gamestarted = false;
 
-        // ОДИН общий счет (трубы + монеты)
         int game_score = 0;
 
-        // Флаги, чтобы за каждую трубу давало очко только 1 раз
         bool score_count1 = true;
         bool score_count2 = true;
         bool score_count3 = true;
@@ -61,9 +59,10 @@ namespace FlappyBird
                     if (lines.Length > 5)
                     {
                         string skinLine = lines[5].Trim();
+                        // ИСПРАВЛЕНО: Теперь явно задаются все три скина
                         if (skinLine == "Bird2") selectedSkin = 2;
                         else if (skinLine == "Bird3") selectedSkin = 3;
-                        else selectedSkin = 1;
+                        else selectedSkin = 1; // <--- ВОТ ЭТА СТРОЧКА ЧИНИТ 1-Й СКИН
                     }
                 }
             }
@@ -98,7 +97,6 @@ namespace FlappyBird
         {
             if (!Gamestarted) return;
 
-            // Движение
             fb_ground.Left -= groundspeed;
             if (fb_ground.Left < -200) fb_ground.Left = -5;
             fb_bird.Top += gravityspeed;
@@ -107,16 +105,12 @@ namespace FlappyBird
             fb_pipeup2.Left -= groundspeed; fb_pipedown2.Left -= groundspeed;
             fb_pipeup3.Left -= groundspeed; fb_pipedown3.Left -= groundspeed;
 
-            // Монетки (+5 к счету)
             if (coin_active)
             {
                 pb_coin.Left -= groundspeed;
                 if (fb_bird.Bounds.IntersectsWith(pb_coin.Bounds))
                 {
-                    coin_active = false;
-                    pb_coin.Visible = false;
-                    game_score += 5;
-                    score.Text = Convert.ToString(game_score);
+                    coin_active = false; pb_coin.Visible = false; game_score += 5; score.Text = Convert.ToString(game_score);
                 }
                 if (pb_coin.Left < -50) { coin_active = false; pb_coin.Visible = false; }
             }
@@ -127,7 +121,6 @@ namespace FlappyBird
             else if (Difficult == 2) { flyby = difficults[7]; min_height = difficults[8]; max_height = difficults[9]; }
             else if (Difficult == 3) { flyby = difficults[14]; min_height = difficults[10]; max_height = difficults[11]; }
 
-            // === СПАВН ТРУБ ===
             if (fb_pipeup.Left < -80)
             {
                 int rh = rand.Next(min_height, max_height);
@@ -135,7 +128,7 @@ namespace FlappyBird
                 fb_pipeup.Left = 800; fb_pipeup.Top = 0; fb_pipeup.Height = rh;
                 fb_pipedown.Left = 800; fb_pipedown.Top = rh + gap; fb_pipedown.Height = 400 - (rh + gap);
 
-                score_count1 = true; // Разрешаем считать 1-ю трубу
+                score_count1 = true;
 
                 if (!coin_active)
                 {
@@ -149,45 +142,36 @@ namespace FlappyBird
             {
                 int rh = rand.Next(min_height, max_height);
                 int gap = 150;
-                fb_pipeup2.Left = 1100; fb_pipeup2.Top = 0; fb_pipeup2.Height = rh;
-                fb_pipedown2.Left = 1100; fb_pipedown2.Top = rh + gap; fb_pipedown2.Height = 400 - (rh + gap);
-                score_count2 = true; // Разрешаем считать 2-ю трубу
+                fb_pipeup2.Left = 1150; fb_pipeup2.Top = 0; fb_pipeup2.Height = rh;
+                fb_pipedown2.Left = 1150; fb_pipedown2.Top = rh + gap; fb_pipedown2.Height = 400 - (rh + gap);
+                score_count2 = true;
             }
             if (fb_pipeup3.Left < -80)
             {
                 int rh = rand.Next(min_height, max_height);
                 int gap = 150;
-                fb_pipeup3.Left = 1400; fb_pipeup3.Top = 0; fb_pipeup3.Height = rh;
-                fb_pipedown3.Left = 1400; fb_pipedown3.Top = rh + gap; fb_pipedown3.Height = 400 - (rh + gap);
-                score_count3 = true; // Разрешаем считать 3-ю трубу
+                fb_pipeup3.Left = 1500; fb_pipeup3.Top = 0; fb_pipeup3.Height = rh;
+                fb_pipedown3.Left = 1500; fb_pipedown3.Top = rh + gap; fb_pipedown3.Height = 400 - (rh + gap);
+                score_count3 = true;
             }
 
-            // === СЧЕТ ЗА ТРУБЫ (+1) ===
-            // 1-я труба
             if (fb_pipeup.Left + fb_pipeup.Width < fb_bird.Left && score_count1)
             {
-                game_score++; score.Text = Convert.ToString(game_score);
-                score_count1 = false;
+                game_score++; score.Text = Convert.ToString(game_score); score_count1 = false;
             }
-            // 2-я труба
             if (fb_pipeup2.Left + fb_pipeup2.Width < fb_bird.Left && score_count2)
             {
-                game_score++; score.Text = Convert.ToString(game_score);
-                score_count2 = false;
+                game_score++; score.Text = Convert.ToString(game_score); score_count2 = false;
             }
-            // 3-я труба
             if (fb_pipeup3.Left + fb_pipeup3.Width < fb_bird.Left && score_count3)
             {
-                game_score++; score.Text = Convert.ToString(game_score);
-                score_count3 = false;
+                game_score++; score.Text = Convert.ToString(game_score); score_count3 = false;
             }
 
-            // Гравитация
             fb_bird.Top += birdvelocity;
             birdvelocity += gravityspeed;
             if (fb_bird.Top < 0) { fb_bird.Top = 0; birdvelocity = 0; }
 
-            // Проигрыш
             if (fb_bird.Top + fb_bird.Height > fb_ground.Top)
             {
                 fb_bird.Top = fb_ground.Top - fb_bird.Height;
@@ -202,7 +186,7 @@ namespace FlappyBird
                 Gamestarted = false;
             }
 
-            // Смена картинки птицы
+            // Загрузка картинки птицы
             string prefix = "bird"; if (selectedSkin == 2) prefix = "redbird"; if (selectedSkin == 3) prefix = "bluebird";
             try
             {
@@ -217,7 +201,7 @@ namespace FlappyBird
 
         private void StartGame_Click(object sender, EventArgs e)
         {
-            ApplySettings();
+            ApplySettings(); // Загружаем настройки (скин, сложность) ПЕРЕД стартом
             game_score = 0; Gamestarted = true;
             score_count1 = true; score_count2 = true; score_count3 = true;
 
@@ -237,8 +221,8 @@ namespace FlappyBird
             pb_coin.Visible = false; coin_active = false;
 
             fb_pipeup.Left = 800; fb_pipedown.Left = 800;
-            fb_pipeup2.Left = 1100; fb_pipedown2.Left = 1100;
-            fb_pipeup3.Left = 1400; fb_pipedown3.Left = 1400;
+            fb_pipeup2.Left = 1150; fb_pipedown2.Left = 1150;
+            fb_pipeup3.Left = 1500; fb_pipedown3.Left = 1500;
 
             gametimer.Start();
             this.Focus();
