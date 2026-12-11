@@ -46,15 +46,6 @@ namespace FlappyBird
             this.ExitButton = new System.Windows.Forms.Button();
             this.PlayAgain = new System.Windows.Forms.Button();
             this.menu = new System.Windows.Forms.Button();
-            this.test = new System.Windows.Forms.Label();
-            this.test2 = new System.Windows.Forms.Label();
-            this.test3 = new System.Windows.Forms.Label();
-            this.test4 = new System.Windows.Forms.Label();
-            this.test5 = new System.Windows.Forms.Label();
-            this.level = new System.Windows.Forms.Label();
-            this.flyby_test = new System.Windows.Forms.Label();
-            this.pipescore = new System.Windows.Forms.Label();
-            this.losetext = new System.Windows.Forms.Label();
             this.pb_coin = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.fb_bird)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fb_ground)).BeginInit();
@@ -263,102 +254,6 @@ namespace FlappyBird
             this.menu.Visible = false;
             this.menu.Click += new System.EventHandler(this.menu_Click);
             // 
-            // test
-            // 
-            this.test.AutoSize = true;
-            this.test.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.test.Location = new System.Drawing.Point(1249, 25);
-            this.test.Name = "test";
-            this.test.Size = new System.Drawing.Size(51, 20);
-            this.test.TabIndex = 535346;
-            this.test.Text = "label1";
-            // 
-            // test2
-            // 
-            this.test2.AutoSize = true;
-            this.test2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.test2.Location = new System.Drawing.Point(1249, 51);
-            this.test2.Name = "test2";
-            this.test2.Size = new System.Drawing.Size(51, 20);
-            this.test2.TabIndex = 535347;
-            this.test2.Text = "label2";
-            // 
-            // test3
-            // 
-            this.test3.AutoSize = true;
-            this.test3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.test3.Location = new System.Drawing.Point(1249, 87);
-            this.test3.Name = "test3";
-            this.test3.Size = new System.Drawing.Size(51, 20);
-            this.test3.TabIndex = 535346;
-            this.test3.Text = "label1";
-            // 
-            // test4
-            // 
-            this.test4.AutoSize = true;
-            this.test4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.test4.Location = new System.Drawing.Point(1249, 113);
-            this.test4.Name = "test4";
-            this.test4.Size = new System.Drawing.Size(51, 20);
-            this.test4.TabIndex = 535347;
-            this.test4.Text = "label2";
-            // 
-            // test5
-            // 
-            this.test5.AutoSize = true;
-            this.test5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.test5.Location = new System.Drawing.Point(1397, 25);
-            this.test5.Name = "test5";
-            this.test5.Size = new System.Drawing.Size(51, 20);
-            this.test5.TabIndex = 535346;
-            this.test5.Text = "label1";
-            // 
-            // level
-            // 
-            this.level.AutoSize = true;
-            this.level.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.level.Location = new System.Drawing.Point(1336, 153);
-            this.level.Name = "level";
-            this.level.Size = new System.Drawing.Size(51, 20);
-            this.level.TabIndex = 535347;
-            this.level.Text = "label2";
-            // 
-            // flyby_test
-            // 
-            this.flyby_test.AutoSize = true;
-            this.flyby_test.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.flyby_test.Location = new System.Drawing.Point(1249, 152);
-            this.flyby_test.Name = "flyby_test";
-            this.flyby_test.Size = new System.Drawing.Size(51, 20);
-            this.flyby_test.TabIndex = 535347;
-            this.flyby_test.Text = "label2";
-            // 
-            // pipescore
-            // 
-            this.pipescore.AutoSize = true;
-            this.pipescore.BackColor = System.Drawing.Color.Transparent;
-            this.pipescore.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pipescore.Location = new System.Drawing.Point(556, 9);
-            this.pipescore.Name = "pipescore";
-            this.pipescore.Size = new System.Drawing.Size(30, 31);
-            this.pipescore.TabIndex = 5;
-            this.pipescore.Text = "0";
-            this.pipescore.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.pipescore.Visible = false;
-            // 
-            // losetext
-            // 
-            this.losetext.AutoSize = true;
-            this.losetext.BackColor = System.Drawing.Color.Transparent;
-            this.losetext.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.losetext.Location = new System.Drawing.Point(189, 40);
-            this.losetext.Name = "losetext";
-            this.losetext.Size = new System.Drawing.Size(169, 20);
-            this.losetext.TabIndex = 535348;
-            this.losetext.Text = "1234567890123456";
-            this.losetext.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.losetext.Visible = false;
-            // 
             // pb_coin
             // 
             this.pb_coin.BackColor = System.Drawing.Color.Transparent;
@@ -377,22 +272,13 @@ namespace FlappyBird
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(534, 361);
+            this.ClientSize = new System.Drawing.Size(530, 361);
             this.Controls.Add(this.pb_coin);
-            this.Controls.Add(this.losetext);
-            this.Controls.Add(this.flyby_test);
-            this.Controls.Add(this.level);
-            this.Controls.Add(this.test4);
-            this.Controls.Add(this.test5);
-            this.Controls.Add(this.test2);
-            this.Controls.Add(this.test3);
-            this.Controls.Add(this.test);
             this.Controls.Add(this.ExitButton);
             this.Controls.Add(this.SettingsButton);
             this.Controls.Add(this.menu);
             this.Controls.Add(this.PlayAgain);
             this.Controls.Add(this.StartGame);
-            this.Controls.Add(this.pipescore);
             this.Controls.Add(this.score);
             this.Controls.Add(this.fb_ground);
             this.Controls.Add(this.fb_pipeup3);
@@ -443,15 +329,6 @@ namespace FlappyBird
         private System.Windows.Forms.Button ExitButton;
         private System.Windows.Forms.Button PlayAgain;
         private System.Windows.Forms.Button menu;
-        private System.Windows.Forms.Label test;
-        private System.Windows.Forms.Label test2;
-        private System.Windows.Forms.Label test3;
-        private System.Windows.Forms.Label test4;
-        private System.Windows.Forms.Label test5;
-        private System.Windows.Forms.Label level;
-        private System.Windows.Forms.Label flyby_test;
-        private System.Windows.Forms.Label pipescore;
-        private System.Windows.Forms.Label losetext;
         private System.Windows.Forms.PictureBox pb_coin;
     }
 }

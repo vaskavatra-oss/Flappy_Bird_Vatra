@@ -1,6 +1,6 @@
 ru
 1
-10
-1
+20
+2
 Night
 Bird3

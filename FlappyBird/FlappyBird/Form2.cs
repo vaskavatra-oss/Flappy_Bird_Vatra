@@ -1,140 +1,76 @@
 ﻿using System;
-using System.IO;
 using System.Windows.Forms;
 
 namespace FlappyBird
 {
     public partial class Form2 : Form
     {
-        string language = "ru";
-        int Volume_Music = 50;
-        bool Switch_Music = true;
-        int Difficult = 1;
+        SettingsManager settings = new SettingsManager();
 
         public Form2()
         {
             InitializeComponent();
 
-            // Заполняем список сложности
+            // Заполняем списки
             dificults.Items.Clear();
             dificults.Items.Add("Легкая / Easy");
             dificults.Items.Add("Средняя / Medium");
             dificults.Items.Add("Тяжелая / Hard");
 
-            // Заполняем списки скинов и времени суток
-            if (comboSkin.Items.Count == 0)
-            {
-                comboSkin.Items.Add("Скин 1");
-                comboSkin.Items.Add("Скин 2");
-                comboSkin.Items.Add("Скин 3");
-            }
+            comboSkin.Items.Clear();
+            comboSkin.Items.Add("Скин 1");
+            comboSkin.Items.Add("Скин 2");
+            comboSkin.Items.Add("Скин 3");
 
-            if (comboTheme.Items.Count == 0)
-            {
-                comboTheme.Items.Add("День");
-                comboTheme.Items.Add("Ночь");
-            }
+            comboTheme.Items.Clear();
+            comboTheme.Items.Add("День");
+            comboTheme.Items.Add("Ночь");
 
-            ApplySettings();
+            // Загружаем текущие настройки
+            settings.Load();
+            LoadSettingsToUI();
         }
 
-        private void ApplySettings()
+        private void LoadSettingsToUI()
         {
-            try
-            {
-                if (File.Exists("cfg.txt"))
-                {
-                    string[] lines = File.ReadAllLines("cfg.txt");
+            // Язык
+            if (settings.Language == "en") radioButton2.Checked = true;
+            else radioButton1.Checked = true;
 
-                    if (lines.Length > 0)
-                    {
-                        if (lines[0] == "en") { radioButton2.Checked = true; language = "en"; }
-                        else { radioButton1.Checked = true; language = "ru"; }
-                    }
-                    if (lines.Length > 1)
-                    {
-                        if (lines[1] == "0") { checkBox1.Checked = false; Switch_Music = false; }
-                        else { checkBox1.Checked = true; Switch_Music = true; }
-                    }
-                    if (lines.Length > 2)
-                    {
-                        if (int.TryParse(lines[2], out int vol))
-                        {
-                            Volume_Music = vol;
-                            trackBar1.Value = Volume_Music;
-                        }
-                    }
-                    if (lines.Length > 3)
-                    {
-                        if (lines[3] == "1") dificults.SelectedIndex = 0;
-                        else if (lines[3] == "2") dificults.SelectedIndex = 1;
-                        else if (lines[3] == "3") dificults.SelectedIndex = 2;
-                    }
+            // Музыка и громкость
+            checkBox1.Checked = settings.SwitchMusic;
+            trackBar1.Value = settings.VolumeMusic;
 
-                    if (lines.Length > 4)
-                    {
-                        if (lines[4] == "Night") comboTheme.SelectedIndex = 1;
-                        else comboTheme.SelectedIndex = 0;
-                    }
-                    else comboTheme.SelectedIndex = 0;
+            // Сложность
+            dificults.SelectedIndex = settings.Difficulty - 1;
 
-                    if (lines.Length > 5)
-                    {
-                        if (lines[5] == "Bird2") comboSkin.SelectedIndex = 1;
-                        else if (lines[5] == "Bird3") comboSkin.SelectedIndex = 2;
-                        else comboSkin.SelectedIndex = 0;
-                    }
-                    else comboSkin.SelectedIndex = 0;
-                }
-            }
-            catch { }
+            // Тема
+            comboTheme.SelectedIndex = (settings.Theme == "Night") ? 1 : 0;
+
+            // Скин
+            comboSkin.SelectedIndex = settings.SelectedSkin - 1;
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object sender, EventArgs e) // Кнопка сохранить
         {
-            string cfg = "";
+            // Записываем выбор пользователя в класс
+            settings.Language = radioButton1.Checked ? "ru" : "en";
+            settings.SwitchMusic = checkBox1.Checked;
+            settings.VolumeMusic = trackBar1.Value;
+            settings.Difficulty = dificults.SelectedIndex + 1;
+            settings.Theme = (comboTheme.SelectedIndex == 1) ? "Night" : "Day";
+            settings.SelectedSkin = comboSkin.SelectedIndex + 1;
 
-            if (radioButton1.Checked) { cfg += "ru\n"; language = "ru"; }
-            else { cfg += "en\n"; language = "en"; }
+            // Сохраняем в файл cfg.txt
+            settings.Save();
 
-            if (checkBox1.Checked) { cfg += "1\n"; Switch_Music = true; }
-            else { cfg += "0\n"; Switch_Music = false; }
-            cfg += trackBar1.Value.ToString() + "\n";
-            Volume_Music = trackBar1.Value;
-
-            if (dificults.SelectedIndex == 0) { cfg += "1\n"; Difficult = 1; }
-            else if (dificults.SelectedIndex == 1) { cfg += "2\n"; Difficult = 2; }
-            else { cfg += "3\n"; Difficult = 3; }
-
-            if (comboTheme.SelectedIndex == 1) cfg += "Night\n";
-            else cfg += "Day\n";
-
-            if (comboSkin.SelectedIndex == 1) cfg += "Bird2\n";
-            else if (comboSkin.SelectedIndex == 2) cfg += "Bird3\n";
-            else cfg += "Bird1\n";
-
-            try
-            {
-                File.WriteAllText("cfg.txt", cfg);
-                if (language == "ru") MessageBox.Show("Настройки сохранены!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                else MessageBox.Show("Settings saved!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex) { MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            MessageBox.Show("Настройки сохранены!", "Успех");
+            this.Close(); // Закрываем настройки и возвращаемся в меню
         }
 
-        // =========================================================
-        // КНОПКА ВЫХОДА (ТЕПЕРЬ ВОЗВРАЩАЕТ НА 1 ФОРМУ)
-        // =========================================================
-        private void btnExit_Click(object sender, EventArgs e)
+        private void btnExit_Click(object sender, EventArgs e) // Кнопка выхода (назад)
         {
-            // this.Close() закрывает только 2-ю форму (Настройки), 
-            // а 1-я форма (Меню) остается открытой и появляется снова.
             this.Close();
-        }
-
-        private void Form2_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

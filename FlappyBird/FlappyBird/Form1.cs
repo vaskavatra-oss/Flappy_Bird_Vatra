@@ -11,31 +11,32 @@ namespace FlappyBird
     {
         WindowsMediaPlayer wmp = new WindowsMediaPlayer();
 
-        // ВОЗВРАЩЕН ИСХОДНЫЙ МАССИВ (как было у вас изначально)
-        static int[] difficults = { -60, -200, 1, -9, 350, -10, -250, 1, -9, 325, 0, -200, 1, -9, 300 };
-
-        static string[] losetextes_ru = { "Эх, неудача!", "Не повезло!", "С кем не бывает", "Не беда, прорвёмся", "Такова жизнь", "Это судьба!", "Ошибки - часть пути!" };
-        static string[] losetextes_en = { "Nice try", "Unluck", "Well, that's life", "Better luck next time!", "Not your lucky day!" };
+        static int[] difficults = { 50, 150, 1, -9, 150, 80, 150, 1, -9, 130, 100, 150, 1, -9, 110 };
 
         int gravityspeed = 1;
         int jumpspeed = -9;
         int birdvelocity = 0;
         int groundspeed = 0;
         bool Gamestarted = false;
+
+        // ОДИН общий счет (трубы + монеты)
         int game_score = 0;
-        int pipescorer = 0;
-        bool score_count = true;
+
+        // Флаги, чтобы за каждую трубу давало очко только 1 раз
+        bool score_count1 = true;
+        bool score_count2 = true;
+        bool score_count3 = true;
 
         string language = "ru";
         bool Switch_Music = true;
         int Volume_Music = 50;
         int Difficult = 1;
-        int flyby = 350;
+        int flyby = 150;
         int min_height = difficults[0];
         int max_height = difficults[1];
         int selectedSkin = 1;
 
-        bool coin_active = false; // Для монетки
+        bool coin_active = false;
 
         public Form1()
         {
@@ -46,15 +47,11 @@ namespace FlappyBird
         private void ApplySettings()
         {
             string theme = "Day";
-
             try
             {
                 if (File.Exists("cfg.txt"))
                 {
-                    string[] lines = File.ReadAllLines("cfg.txt")
-                                        .Where(l => !string.IsNullOrWhiteSpace(l))
-                                        .ToArray();
-
+                    string[] lines = File.ReadAllLines("cfg.txt").Where(l => !string.IsNullOrWhiteSpace(l)).ToArray();
                     if (lines.Length > 0) language = lines[0].Trim();
                     if (lines.Length > 1) Switch_Music = (lines[1].Trim() == "1" || lines[1].Trim() == "on");
                     if (lines.Length > 2 && int.TryParse(lines[2].Trim(), out int vol)) Volume_Music = vol;
@@ -74,38 +71,24 @@ namespace FlappyBird
 
             if (language == "ru")
             {
-                StartGame.Text = "Играть"; SettingsButton.Text = "Настройки";
-                ExitButton.Text = "Выход"; PlayAgain.Text = "Играть снова"; menu.Text = "Меню";
+                StartGame.Text = "Играть"; SettingsButton.Text = "Настройки"; ExitButton.Text = "Выход"; PlayAgain.Text = "Играть снова"; menu.Text = "Меню";
             }
-            else if (language == "en")
+            else
             {
-                StartGame.Text = "Play"; SettingsButton.Text = "Settings";
-                ExitButton.Text = "Exit"; PlayAgain.Text = "Play again"; menu.Text = "Menu";
+                StartGame.Text = "Play"; SettingsButton.Text = "Settings"; ExitButton.Text = "Exit"; PlayAgain.Text = "Play again"; menu.Text = "Menu";
             }
 
             try
             {
-                if (theme == "Night")
-                {
-                    this.BackgroundImage = Image.FromFile("flappy-bird-bg2.png");
-                    this.BackgroundImageLayout = ImageLayout.Stretch;
-                }
-                else
-                {
-                    this.BackgroundImage = Image.FromFile("flappy-bird-bg1.png");
-                    this.BackgroundImageLayout = ImageLayout.Stretch;
-                }
+                if (theme == "Night") this.BackgroundImage = Image.FromFile("flappy-bird-bg2.png");
+                else this.BackgroundImage = Image.FromFile("flappy-bird-bg1.png");
+                this.BackgroundImageLayout = ImageLayout.Stretch;
             }
             catch { }
 
             try
             {
-                if (Switch_Music && Volume_Music > 0)
-                {
-                    wmp.URL = "Home-Resonance.wav";
-                    wmp.settings.volume = Volume_Music;
-                    wmp.controls.play();
-                }
+                if (Switch_Music && Volume_Music > 0) { wmp.URL = "Home-Resonance.wav"; wmp.settings.volume = Volume_Music; wmp.controls.play(); }
                 else { wmp.controls.stop(); }
             }
             catch { }
@@ -113,6 +96,9 @@ namespace FlappyBird
 
         private void gametimer_Tick(object sender, EventArgs e)
         {
+            if (!Gamestarted) return;
+
+            // Движение
             fb_ground.Left -= groundspeed;
             if (fb_ground.Left < -200) fb_ground.Left = -5;
             fb_bird.Top += gravityspeed;
@@ -121,7 +107,7 @@ namespace FlappyBird
             fb_pipeup2.Left -= groundspeed; fb_pipedown2.Left -= groundspeed;
             fb_pipeup3.Left -= groundspeed; fb_pipedown3.Left -= groundspeed;
 
-            // ЛОГИКА МОНЕТКИ
+            // Монетки (+5 к счету)
             if (coin_active)
             {
                 pb_coin.Left -= groundspeed;
@@ -132,171 +118,130 @@ namespace FlappyBird
                     game_score += 5;
                     score.Text = Convert.ToString(game_score);
                 }
-                if (pb_coin.Left < -50)
-                {
-                    coin_active = false;
-                    pb_coin.Visible = false;
-                }
+                if (pb_coin.Left < -50) { coin_active = false; pb_coin.Visible = false; }
             }
 
             Random rand = new Random();
 
-            if (Difficult == 1) { min_height = difficults[5]; max_height = difficults[6]; flyby = difficults[4]; level.Text = Difficult.ToString(); }
-            else if (Difficult == 2) { min_height = difficults[8]; max_height = difficults[9]; flyby = difficults[7]; level.Text = Difficult.ToString(); }
-            else if (Difficult == 3) { min_height = difficults[10]; max_height = difficults[11]; flyby = difficults[14]; level.Text = Difficult.ToString(); }
+            if (Difficult == 1) { flyby = difficults[4]; min_height = difficults[5]; max_height = difficults[6]; }
+            else if (Difficult == 2) { flyby = difficults[7]; min_height = difficults[8]; max_height = difficults[9]; }
+            else if (Difficult == 3) { flyby = difficults[14]; min_height = difficults[10]; max_height = difficults[11]; }
 
-            // ВОЗВРАЩЕНА СТАРАЯ ЛОГИКА СПАВНА (как было изначально)
+            // === СПАВН ТРУБ ===
             if (fb_pipeup.Left < -80)
             {
-                int random_pipes_height = rand.Next(max_height, min_height);
-                fb_pipeup.Left = 600; fb_pipeup.Top = random_pipes_height;
-                fb_pipedown.Left = 600; fb_pipedown.Top = random_pipes_height + flyby;
-                pipescorer++; pipescore.Text = $"{pipescorer}"; score_count = true;
+                int rh = rand.Next(min_height, max_height);
+                int gap = 150;
+                fb_pipeup.Left = 800; fb_pipeup.Top = 0; fb_pipeup.Height = rh;
+                fb_pipedown.Left = 800; fb_pipedown.Top = rh + gap; fb_pipedown.Height = 400 - (rh + gap);
 
-                // Спавн монетки
+                score_count1 = true; // Разрешаем считать 1-ю трубу
+
                 if (!coin_active)
                 {
-                    pb_coin.Top = random_pipes_height + (flyby / 2) - 15;
-                    pb_coin.Left = 600;
+                    pb_coin.Top = rh + (gap / 2) - (pb_coin.Height / 2);
+                    pb_coin.Left = 800;
                     pb_coin.Visible = true;
                     coin_active = true;
                 }
             }
             if (fb_pipeup2.Left < -80)
             {
-                int random_pipes_height = rand.Next(max_height, min_height);
-                fb_pipeup2.Left = 600; fb_pipeup2.Top = random_pipes_height;
-                fb_pipedown2.Left = 600; fb_pipedown2.Top = random_pipes_height + flyby;
-                pipescorer++; pipescore.Text = $"{pipescorer}"; score_count = true;
+                int rh = rand.Next(min_height, max_height);
+                int gap = 150;
+                fb_pipeup2.Left = 1100; fb_pipeup2.Top = 0; fb_pipeup2.Height = rh;
+                fb_pipedown2.Left = 1100; fb_pipedown2.Top = rh + gap; fb_pipedown2.Height = 400 - (rh + gap);
+                score_count2 = true; // Разрешаем считать 2-ю трубу
             }
             if (fb_pipeup3.Left < -80)
             {
-                int random_pipes_height = rand.Next(max_height, min_height);
-                fb_pipeup3.Left = 600; fb_pipeup3.Top = random_pipes_height;
-                fb_pipedown3.Left = 600; fb_pipedown3.Top = random_pipes_height + flyby;
-                pipescorer++; pipescore.Text = $"{pipescorer}"; score_count = true;
+                int rh = rand.Next(min_height, max_height);
+                int gap = 150;
+                fb_pipeup3.Left = 1400; fb_pipeup3.Top = 0; fb_pipeup3.Height = rh;
+                fb_pipedown3.Left = 1400; fb_pipedown3.Top = rh + gap; fb_pipedown3.Height = 400 - (rh + gap);
+                score_count3 = true; // Разрешаем считать 3-ю трубу
             }
 
-            if (fb_pipedown.Left <= 35 || fb_pipedown2.Left <= 35 || fb_pipedown3.Left <= 35)
+            // === СЧЕТ ЗА ТРУБЫ (+1) ===
+            // 1-я труба
+            if (fb_pipeup.Left + fb_pipeup.Width < fb_bird.Left && score_count1)
             {
-                if (score_count)
-                {
-                    game_score++; score.Text = Convert.ToString(game_score); score_count = false;
-                }
+                game_score++; score.Text = Convert.ToString(game_score);
+                score_count1 = false;
+            }
+            // 2-я труба
+            if (fb_pipeup2.Left + fb_pipeup2.Width < fb_bird.Left && score_count2)
+            {
+                game_score++; score.Text = Convert.ToString(game_score);
+                score_count2 = false;
+            }
+            // 3-я труба
+            if (fb_pipeup3.Left + fb_pipeup3.Width < fb_bird.Left && score_count3)
+            {
+                game_score++; score.Text = Convert.ToString(game_score);
+                score_count3 = false;
             }
 
+            // Гравитация
             fb_bird.Top += birdvelocity;
             birdvelocity += gravityspeed;
             if (fb_bird.Top < 0) { fb_bird.Top = 0; birdvelocity = 0; }
 
+            // Проигрыш
             if (fb_bird.Top + fb_bird.Height > fb_ground.Top)
             {
                 fb_bird.Top = fb_ground.Top - fb_bird.Height;
                 birdvelocity = 0; groundspeed = 0; gametimer.Stop();
-                if (Gamestarted)
-                {
-                    losetext.Visible = true;
-                    if (language == "ru") losetext.Text = $"{losetextes_ru[rand.Next(0, losetextes_ru.Length)]}";
-                    else if (language == "en") losetext.Text = $"{losetextes_en[rand.Next(0, losetextes_en.Length)]}";
-                    PlayAgain.Visible = true; PlayAgain.Enabled = true;
-                    menu.Enabled = true; menu.Visible = true;
-                }
+                PlayAgain.Visible = true; menu.Visible = true;
                 Gamestarted = false;
-                Game_Score_Check(game_score);
             }
-
             if (fb_bird.Bounds.IntersectsWith(fb_pipedown.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipedown2.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipedown3.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup2.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup3.Bounds))
             {
                 birdvelocity = 0; groundspeed = 0; gametimer.Stop();
-                if (Gamestarted)
-                {
-                    losetext.Visible = true;
-                    if (language == "ru") losetext.Text = $"{losetextes_ru[rand.Next(0, losetextes_ru.Length)]}";
-                    else if (language == "en") losetext.Text = $"{losetextes_en[rand.Next(0, losetextes_en.Length)]}";
-                    PlayAgain.Visible = true; PlayAgain.Enabled = true;
-                    menu.Enabled = true; menu.Visible = true;
-                }
+                PlayAgain.Visible = true; menu.Visible = true;
                 Gamestarted = false;
-                Game_Score_Check(game_score);
             }
 
-            if (game_score > 50) groundspeed = 6;
-            if (game_score > 100) groundspeed = 7;
-
-            BidrJump();
-        }
-
-        private void BidrJump()
-        {
-            string prefix = "bird";
-            if (selectedSkin == 2) prefix = "redbird";
-            if (selectedSkin == 3) prefix = "bluebird";
-
+            // Смена картинки птицы
+            string prefix = "bird"; if (selectedSkin == 2) prefix = "redbird"; if (selectedSkin == 3) prefix = "bluebird";
             try
             {
-                if (birdvelocity < 0)
-                    fb_bird.Image = Image.FromFile($"{prefix}-up.png");
-                else
-                    fb_bird.Image = Image.FromFile($"{prefix}-down.png");
+                if (birdvelocity < 0) fb_bird.Image = Image.FromFile($"{prefix}-up.png");
+                else fb_bird.Image = Image.FromFile($"{prefix}-down.png");
             }
             catch { }
         }
 
-        private void Form1_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Space) birdvelocity = jumpspeed;
-        }
-
-        private void Form1_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left && Gamestarted == true) birdvelocity = jumpspeed;
-        }
+        private void Form1_KeyDown(object sender, KeyEventArgs e) { if (e.KeyCode == Keys.Space) birdvelocity = jumpspeed; }
+        private void Form1_MouseDown(object sender, MouseEventArgs e) { if (e.Button == MouseButtons.Left && Gamestarted) birdvelocity = jumpspeed; }
 
         private void StartGame_Click(object sender, EventArgs e)
         {
             ApplySettings();
-            game_score = 0; Gamestarted = true; Random rand = new Random();
-            score.Text = Convert.ToString(game_score);
-            PlayAgain.Visible = false; PlayAgain.Enabled = false;
-            menu.Visible = false; menu.Enabled = false;
-            fb_bird.Top = this.Height / 2; birdvelocity = 0; groundspeed = 5;
-            fb_bird.Visible = true; StartGame.Enabled = false;
+            game_score = 0; Gamestarted = true;
+            score_count1 = true; score_count2 = true; score_count3 = true;
+
+            score.Text = "0";
+
+            PlayAgain.Visible = false; menu.Visible = false; StartGame.Visible = false;
+            SettingsButton.Visible = false; ExitButton.Visible = false;
+
+            fb_bird.Visible = true;
             fb_pipeup.Visible = true; fb_pipedown.Visible = true;
             fb_pipeup2.Visible = true; fb_pipedown2.Visible = true;
             fb_pipeup3.Visible = true; fb_pipedown3.Visible = true;
-            gametimer.Start(); StartGame.Visible = false;
-            this.Focus(); SettingsButton.Visible = false; ExitButton.Visible = false;
+            fb_ground.Visible = true;
             score.Visible = true;
 
-            pb_coin.Visible = false;
-            coin_active = false;
+            fb_bird.Top = this.Height / 2; fb_bird.Left = 100; birdvelocity = 0; groundspeed = 5;
+            pb_coin.Visible = false; coin_active = false;
 
-            // ВОЗВРАЩЕНЫ СТАРЫЕ КООРДИНАТЫ
-            fb_pipedown.Left = 828; fb_pipedown2.Left = 1057; fb_pipedown3.Left = 1282;
-            fb_pipeup.Left = 828; fb_pipeup2.Left = 1057; fb_pipeup3.Left = 1282;
+            fb_pipeup.Left = 800; fb_pipedown.Left = 800;
+            fb_pipeup2.Left = 1100; fb_pipedown2.Left = 1100;
+            fb_pipeup3.Left = 1400; fb_pipedown3.Left = 1400;
 
-            if (Difficult == 1)
-            {
-                min_height = difficults[5]; max_height = difficults[6];
-                fb_pipeup3.Top = rand.Next(max_height, min_height); fb_pipedown3.Top = fb_pipeup3.Top + difficults[4];
-                fb_pipeup2.Top = rand.Next(max_height, min_height); fb_pipedown2.Top = fb_pipeup2.Top + difficults[4];
-                fb_pipeup.Top = rand.Next(max_height, min_height); fb_pipedown.Top = fb_pipeup.Top + difficults[4];
-            }
-            else if (Difficult == 2)
-            {
-                min_height = difficults[8]; max_height = difficults[9];
-                fb_pipeup3.Top = rand.Next(max_height, min_height); fb_pipedown3.Top = fb_pipeup3.Top + difficults[9];
-                fb_pipeup2.Top = rand.Next(max_height, min_height); fb_pipedown2.Top = fb_pipeup2.Top + difficults[9];
-                fb_pipeup.Top = rand.Next(max_height, min_height); fb_pipedown.Top = fb_pipeup.Top + difficults[9];
-            }
-            else if (Difficult == 3)
-            {
-                min_height = difficults[10]; max_height = difficults[11];
-                fb_pipeup3.Top = rand.Next(max_height, min_height); fb_pipedown3.Top = fb_pipeup3.Top + difficults[14];
-                fb_pipeup2.Top = rand.Next(max_height, min_height); fb_pipedown2.Top = fb_pipeup2.Top + difficults[14];
-                fb_pipeup.Top = rand.Next(max_height, min_height); fb_pipedown.Top = fb_pipeup.Top + difficults[14];
-            }
-            score_count = true;
+            gametimer.Start();
+            this.Focus();
             OnKeyDown(new KeyEventArgs(Keys.Space));
         }
 
@@ -307,80 +252,21 @@ namespace FlappyBird
             ApplySettings();
         }
 
+        private void PlayAgain_Click(object sender, EventArgs e) { StartGame_Click(sender, e); }
+
         private void menu_Click(object sender, EventArgs e)
         {
-            losetext.Visible = false; StartGame.Visible = true; StartGame.Enabled = true;
-            SettingsButton.Enabled = true; SettingsButton.Visible = true;
-            ExitButton.Visible = true; ExitButton.Enabled = true;
-            menu.Visible = false; menu.Enabled = false;
-            PlayAgain.Enabled = false; PlayAgain.Visible = false;
+            Gamestarted = false;
+            PlayAgain.Visible = false; menu.Visible = false;
+            StartGame.Visible = true; SettingsButton.Visible = true; ExitButton.Visible = true;
 
+            fb_bird.Visible = false;
+            fb_pipeup.Visible = false; fb_pipedown.Visible = false;
+            fb_pipeup2.Visible = false; fb_pipedown2.Visible = false;
+            fb_pipeup3.Visible = false; fb_pipedown3.Visible = false;
             pb_coin.Visible = false;
-            coin_active = false;
         }
 
-        private void ExitButton_Click(object sender, EventArgs e)
-        {
-            if (language == "ru")
-            {
-                DialogResult exit = MessageBox.Show("Вы действительно хотите выйти?", "Выход", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (exit == DialogResult.Yes) Application.Exit();
-            }
-            else if (language == "en")
-            {
-                DialogResult exit = MessageBox.Show("You want exit?", "Exit", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (exit == DialogResult.Yes) Application.Exit();
-            }
-        }
-
-        private void PlayAgain_Click(object sender, EventArgs e)
-        {
-            ApplySettings();
-            losetext.Visible = false; Gamestarted = true;
-            Random rand = new Random();
-            game_score = 0; score.Text = Convert.ToString(game_score);
-            PlayAgain.Visible = false; PlayAgain.Enabled = false;
-            menu.Visible = false; menu.Enabled = false;
-            fb_bird.Top = this.Height / 2; birdvelocity = 0; groundspeed = 5;
-            fb_bird.Visible = true; StartGame.Enabled = false;
-            fb_pipeup.Visible = true; fb_pipedown.Visible = true;
-            fb_pipeup2.Visible = true; fb_pipedown2.Visible = true;
-            fb_pipeup3.Visible = true; fb_pipedown3.Visible = true;
-            gametimer.Start(); StartGame.Visible = false;
-            SettingsButton.Visible = false; ExitButton.Visible = false;
-            score.Visible = true;
-
-            pb_coin.Visible = false;
-            coin_active = false;
-
-            fb_pipedown.Left = 828; fb_pipedown2.Left = 1057; fb_pipedown3.Left = 1282;
-            fb_pipeup.Left = 828; fb_pipeup2.Left = 1057; fb_pipeup3.Left = 1282;
-
-            if (Difficult == 1)
-            {
-                min_height = difficults[5]; max_height = difficults[6];
-                fb_pipeup3.Top = rand.Next(max_height, min_height); fb_pipedown3.Top = fb_pipeup3.Top + difficults[4];
-                fb_pipeup2.Top = rand.Next(max_height, min_height); fb_pipedown2.Top = fb_pipeup2.Top + difficults[4];
-                fb_pipeup.Top = rand.Next(max_height, min_height); fb_pipedown.Top = fb_pipeup.Top + difficults[4];
-            }
-            else if (Difficult == 2)
-            {
-                min_height = difficults[8]; max_height = difficults[9];
-                fb_pipeup3.Top = rand.Next(max_height, min_height); fb_pipedown3.Top = fb_pipeup3.Top + difficults[9];
-                fb_pipeup2.Top = rand.Next(max_height, min_height); fb_pipedown2.Top = fb_pipeup2.Top + difficults[9];
-                fb_pipeup.Top = rand.Next(max_height, min_height); fb_pipedown.Top = fb_pipeup.Top + difficults[9];
-            }
-            else if (Difficult == 3)
-            {
-                min_height = difficults[10]; max_height = difficults[11];
-                fb_pipeup3.Top = rand.Next(max_height, min_height); fb_pipedown3.Top = fb_pipeup3.Top + difficults[14];
-                fb_pipeup2.Top = rand.Next(max_height, min_height); fb_pipedown2.Top = fb_pipeup2.Top + difficults[14];
-                fb_pipeup.Top = rand.Next(max_height, min_height); fb_pipedown.Top = fb_pipeup.Top + difficults[14];
-            }
-            score_count = true;
-            OnKeyDown(new KeyEventArgs(Keys.Space));
-        }
-
-        private void Game_Score_Check(int score) { }
+        private void ExitButton_Click(object sender, EventArgs e) { Application.Exit(); }
     }
 }
