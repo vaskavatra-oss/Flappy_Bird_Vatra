@@ -169,5 +169,8 @@
     <None Include="Resources\redbird-downflap.png" />
     <None Include="Resources\bluebird-downflap.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\coin.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

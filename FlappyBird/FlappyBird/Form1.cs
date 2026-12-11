@@ -1,12 +1,15 @@
 ﻿using System;
 using System.Drawing;
 using System.IO;
-using System.Linq; // Важно для чтения файла без пустых строк
+using System.Linq;
 using System.Windows.Forms;
 using WMPLib;
 
 namespace FlappyBird
 {
+   /// <summary>
+   /// Подключаемся к форме
+   /// </summary>
     public partial class Form1 : Form
     {
         WindowsMediaPlayer wmp = new WindowsMediaPlayer();

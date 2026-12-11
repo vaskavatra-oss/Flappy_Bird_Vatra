@@ -55,6 +55,7 @@ namespace FlappyBird
             this.flyby_test = new System.Windows.Forms.Label();
             this.pipescore = new System.Windows.Forms.Label();
             this.losetext = new System.Windows.Forms.Label();
+            this.pb_coin = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.fb_bird)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fb_ground)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fb_pipedown)).BeginInit();
@@ -63,6 +64,7 @@ namespace FlappyBird
             ((System.ComponentModel.ISupportInitialize)(this.fb_pipedown2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fb_pipedown3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fb_pipeup3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pb_coin)).BeginInit();
             this.SuspendLayout();
             // 
             // fb_bird
@@ -357,6 +359,18 @@ namespace FlappyBird
             this.losetext.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.losetext.Visible = false;
             // 
+            // pb_coin
+            // 
+            this.pb_coin.BackColor = System.Drawing.Color.Transparent;
+            this.pb_coin.BackgroundImage = global::FlappyBird.Properties.Resources.coin1;
+            this.pb_coin.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pb_coin.Location = new System.Drawing.Point(470, 149);
+            this.pb_coin.Name = "pb_coin";
+            this.pb_coin.Size = new System.Drawing.Size(50, 30);
+            this.pb_coin.TabIndex = 535349;
+            this.pb_coin.TabStop = false;
+            this.pb_coin.Visible = false;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -364,6 +378,7 @@ namespace FlappyBird
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(534, 361);
+            this.Controls.Add(this.pb_coin);
             this.Controls.Add(this.losetext);
             this.Controls.Add(this.flyby_test);
             this.Controls.Add(this.level);
@@ -405,6 +420,7 @@ namespace FlappyBird
             ((System.ComponentModel.ISupportInitialize)(this.fb_pipedown2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.fb_pipedown3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.fb_pipeup3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pb_coin)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -436,6 +452,7 @@ namespace FlappyBird
         private System.Windows.Forms.Label flyby_test;
         private System.Windows.Forms.Label pipescore;
         private System.Windows.Forms.Label losetext;
+        private System.Windows.Forms.PictureBox pb_coin;
     }
 }
 
