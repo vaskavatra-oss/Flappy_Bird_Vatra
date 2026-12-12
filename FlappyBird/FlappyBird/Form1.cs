@@ -9,7 +9,8 @@ namespace FlappyBird
 {
     public partial class Form1 : Form
     {
-        WindowsMediaPlayer wmp = new WindowsMediaPlayer();
+        private WindowsMediaPlayer wmp = new WindowsMediaPlayer();
+        private SettingsManager settings = new SettingsManager();
 
         static int[] difficults = { 50, 150, 1, -9, 150, 80, 150, 1, -9, 130, 100, 150, 1, -9, 110 };
 
@@ -42,6 +43,9 @@ namespace FlappyBird
             ApplySettings();
         }
 
+        /// <summary>
+        /// Загружает настройки из файла и применяет их к игре.
+        /// </summary>
         private void ApplySettings()
         {
             string theme = "Day";
@@ -59,14 +63,16 @@ namespace FlappyBird
                     if (lines.Length > 5)
                     {
                         string skinLine = lines[5].Trim();
-                        // ИСПРАВЛЕНО: Теперь явно задаются все три скина
                         if (skinLine == "Bird2") selectedSkin = 2;
                         else if (skinLine == "Bird3") selectedSkin = 3;
-                        else selectedSkin = 1; // <--- ВОТ ЭТА СТРОЧКА ЧИНИТ 1-Й СКИН
+                        else selectedSkin = 1;
                     }
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Ошибка чтения cfg: " + ex.Message);
+            }
 
             if (language == "ru")
             {
@@ -83,16 +89,25 @@ namespace FlappyBird
                 else this.BackgroundImage = Image.FromFile("flappy-bird-bg1.png");
                 this.BackgroundImageLayout = ImageLayout.Stretch;
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Ошибка загрузки фона: " + ex.Message);
+            }
 
             try
             {
                 if (Switch_Music && Volume_Music > 0) { wmp.URL = "Home-Resonance.wav"; wmp.settings.volume = Volume_Music; wmp.controls.play(); }
                 else { wmp.controls.stop(); }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Ошибка музыки: " + ex.Message);
+            }
         }
 
+        /// <summary>
+        /// Основной игровой цикл.
+        /// </summary>
         private void gametimer_Tick(object sender, EventArgs e)
         {
             if (!Gamestarted) return;
@@ -186,14 +201,16 @@ namespace FlappyBird
                 Gamestarted = false;
             }
 
-            // Загрузка картинки птицы
             string prefix = "bird"; if (selectedSkin == 2) prefix = "redbird"; if (selectedSkin == 3) prefix = "bluebird";
             try
             {
                 if (birdvelocity < 0) fb_bird.Image = Image.FromFile($"{prefix}-up.png");
                 else fb_bird.Image = Image.FromFile($"{prefix}-down.png");
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Ошибка загрузки птицы: " + ex.Message);
+            }
         }
 
         private void Form1_KeyDown(object sender, KeyEventArgs e) { if (e.KeyCode == Keys.Space) birdvelocity = jumpspeed; }
@@ -201,7 +218,7 @@ namespace FlappyBird
 
         private void StartGame_Click(object sender, EventArgs e)
         {
-            ApplySettings(); // Загружаем настройки (скин, сложность) ПЕРЕД стартом
+            ApplySettings();
             game_score = 0; Gamestarted = true;
             score_count1 = true; score_count2 = true; score_count3 = true;
 

@@ -1,12 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.IO;
 
 namespace FlappyBird
 {
+    /// <summary>
+    /// Класс для загрузки и сохранения настроек игры в файл cfg.txt.
+    /// </summary>
     public class SettingsManager
     {
         public string Language { get; set; } = "ru";
@@ -16,6 +15,9 @@ namespace FlappyBird
         public string Theme { get; set; } = "Day";
         public int SelectedSkin { get; set; } = 1;
 
+        /// <summary>
+        /// Загружает настройки из файла cfg.txt.
+        /// </summary>
         public void Load()
         {
             try
@@ -36,9 +38,15 @@ namespace FlappyBird
                     }
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Ошибка загрузки настроек: " + ex.Message);
+            }
         }
 
+        /// <summary>
+        /// Сохраняет текущие настройки в файл cfg.txt.
+        /// </summary>
         public void Save()
         {
             try
@@ -52,7 +60,10 @@ namespace FlappyBird
 
                 File.WriteAllText("cfg.txt", cfg);
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Ошибка сохранения настроек: " + ex.Message);
+            }
         }
     }
 }
