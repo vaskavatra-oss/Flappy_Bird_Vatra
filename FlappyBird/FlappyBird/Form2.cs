@@ -27,9 +27,9 @@ namespace FlappyBird
             dificults.Items.Add("Тяжелая / Hard");
 
             comboSkin.Items.Clear();
-            comboSkin.Items.Add("Скин 1");
-            comboSkin.Items.Add("Скин 2");
-            comboSkin.Items.Add("Скин 3");
+            comboSkin.Items.Add("Желтая");
+            comboSkin.Items.Add("Красная");
+            comboSkin.Items.Add("Синяя");
 
             comboTheme.Items.Clear();
             comboTheme.Items.Add("День");

@@ -133,7 +133,7 @@ namespace FlappyBird
             // Запуск музыки
             try
             {
-                if (Switch_Music && Volume_Music > 0) { wmp.URL = "Home-Resonance.wav"; wmp.settings.volume = Volume_Music; wmp.controls.play(); }
+                if (Switch_Music && Volume_Music > 0) { wmp.URL = "ural_mountains-_1_.wav"; wmp.settings.volume = Volume_Music; wmp.controls.play(); }
                 else { wmp.controls.stop(); }
             }
             catch (Exception ex)
