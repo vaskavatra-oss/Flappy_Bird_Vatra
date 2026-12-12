@@ -1,6 +1,6 @@
 ru
-1
+0
 20
 1
-Night
-Bird3
+Day
+Bird2
