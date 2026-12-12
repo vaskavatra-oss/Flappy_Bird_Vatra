@@ -7,36 +7,70 @@ using WMPLib;
 
 namespace FlappyBird
 {
+    /// <summary>
+    /// Главная форма игры, содержащая основную игровую логику и интерфейс.
+    /// </summary>
     public partial class Form1 : Form
     {
+        /// <summary>
+        /// Плеер для воспроизведения фоновой музыки.
+        /// </summary>
         private WindowsMediaPlayer wmp = new WindowsMediaPlayer();
+
+        /// <summary>
+        /// Менеджер настроек игры.
+        /// </summary>
         private SettingsManager settings = new SettingsManager();
 
+        /// <summary>
+        /// Массив параметров сложности: высоты проемов, скорости и т.д.
+        /// </summary>
         static int[] difficults = { 50, 150, 1, -9, 150, 80, 150, 1, -9, 130, 100, 150, 1, -9, 110 };
 
+        /// <summary>Сила гравитации.</summary>
         int gravityspeed = 1;
+        /// <summary>Сила прыжка птицы.</summary>
         int jumpspeed = -9;
+        /// <summary>Текущая скорость птицы.</summary>
         int birdvelocity = 0;
+        /// <summary>Скорость движения земли и труб.</summary>
         int groundspeed = 0;
+        /// <summary>Флаг, указывающий, идет ли игра прямо сейчас.</summary>
         bool Gamestarted = false;
 
+        /// <summary>Текущий счет игрока.</summary>
         int game_score = 0;
 
+        /// <summary>Флаг для подсчета очков за первую трубу.</summary>
         bool score_count1 = true;
+        /// <summary>Флаг для подсчета очков за вторую трубу.</summary>
         bool score_count2 = true;
+        /// <summary>Флаг для подсчета очков за третью трубу.</summary>
         bool score_count3 = true;
 
+        /// <summary>Текущий язык игры.</summary>
         string language = "ru";
+        /// <summary>Флаг включения музыки.</summary>
         bool Switch_Music = true;
+        /// <summary>Громкость музыки.</summary>
         int Volume_Music = 50;
+        /// <summary>Текущий уровень сложности.</summary>
         int Difficult = 1;
+        /// <summary>Размер проема между трубами.</summary>
         int flyby = 150;
+        /// <summary>Минимальная высота верхней трубы.</summary>
         int min_height = difficults[0];
+        /// <summary>Максимальная высота верхней трубы.</summary>
         int max_height = difficults[1];
+        /// <summary>Выбранный скин птицы.</summary>
         int selectedSkin = 1;
 
+        /// <summary>Флаг активности монетки на экране.</summary>
         bool coin_active = false;
 
+        /// <summary>
+        /// Конструктор главной формы. Запускает инициализацию и загрузку настроек.
+        /// </summary>
         public Form1()
         {
             InitializeComponent();
@@ -44,7 +78,7 @@ namespace FlappyBird
         }
 
         /// <summary>
-        /// Загружает настройки из файла и применяет их к игре.
+        /// Загружает настройки из файла и применяет их к игре (цвета, музыка, скин).
         /// </summary>
         private void ApplySettings()
         {
@@ -74,6 +108,7 @@ namespace FlappyBird
                 Console.WriteLine("Ошибка чтения cfg: " + ex.Message);
             }
 
+            // Применение текста кнопок в зависимости от языка
             if (language == "ru")
             {
                 StartGame.Text = "Играть"; SettingsButton.Text = "Настройки"; ExitButton.Text = "Выход"; PlayAgain.Text = "Играть снова"; menu.Text = "Меню";
@@ -83,6 +118,7 @@ namespace FlappyBird
                 StartGame.Text = "Play"; SettingsButton.Text = "Settings"; ExitButton.Text = "Exit"; PlayAgain.Text = "Play again"; menu.Text = "Menu";
             }
 
+            // Применение темы (фона)
             try
             {
                 if (theme == "Night") this.BackgroundImage = Image.FromFile("flappy-bird-bg2.png");
@@ -94,6 +130,7 @@ namespace FlappyBird
                 Console.WriteLine("Ошибка загрузки фона: " + ex.Message);
             }
 
+            // Запуск музыки
             try
             {
                 if (Switch_Music && Volume_Music > 0) { wmp.URL = "Home-Resonance.wav"; wmp.settings.volume = Volume_Music; wmp.controls.play(); }
@@ -106,20 +143,23 @@ namespace FlappyBird
         }
 
         /// <summary>
-        /// Основной игровой цикл.
+        /// Основной игровой цикл. Вызывается таймером для обновления физики, спавна труб и подсчета очков.
         /// </summary>
         private void gametimer_Tick(object sender, EventArgs e)
         {
             if (!Gamestarted) return;
 
+            // Движение земли и птички
             fb_ground.Left -= groundspeed;
             if (fb_ground.Left < -200) fb_ground.Left = -5;
             fb_bird.Top += gravityspeed;
 
+            // Движение труб
             fb_pipeup.Left -= groundspeed; fb_pipedown.Left -= groundspeed;
             fb_pipeup2.Left -= groundspeed; fb_pipedown2.Left -= groundspeed;
             fb_pipeup3.Left -= groundspeed; fb_pipedown3.Left -= groundspeed;
 
+            // Логика сбора монеток
             if (coin_active)
             {
                 pb_coin.Left -= groundspeed;
@@ -132,10 +172,12 @@ namespace FlappyBird
 
             Random rand = new Random();
 
+            // Установка параметров сложности
             if (Difficult == 1) { flyby = difficults[4]; min_height = difficults[5]; max_height = difficults[6]; }
             else if (Difficult == 2) { flyby = difficults[7]; min_height = difficults[8]; max_height = difficults[9]; }
             else if (Difficult == 3) { flyby = difficults[14]; min_height = difficults[10]; max_height = difficults[11]; }
 
+            // Спавн труб и монеток
             if (fb_pipeup.Left < -80)
             {
                 int rh = rand.Next(min_height, max_height);
@@ -170,6 +212,7 @@ namespace FlappyBird
                 score_count3 = true;
             }
 
+            // Начисление очков за пройденные трубы
             if (fb_pipeup.Left + fb_pipeup.Width < fb_bird.Left && score_count1)
             {
                 game_score++; score.Text = Convert.ToString(game_score); score_count1 = false;
@@ -183,10 +226,12 @@ namespace FlappyBird
                 game_score++; score.Text = Convert.ToString(game_score); score_count3 = false;
             }
 
+            // Гравитация птицы и ограничение сверху
             fb_bird.Top += birdvelocity;
             birdvelocity += gravityspeed;
             if (fb_bird.Top < 0) { fb_bird.Top = 0; birdvelocity = 0; }
 
+            // Проверка столкновения с землей
             if (fb_bird.Top + fb_bird.Height > fb_ground.Top)
             {
                 fb_bird.Top = fb_ground.Top - fb_bird.Height;
@@ -194,6 +239,7 @@ namespace FlappyBird
                 PlayAgain.Visible = true; menu.Visible = true;
                 Gamestarted = false;
             }
+            // Проверка столкновения с трубами
             if (fb_bird.Bounds.IntersectsWith(fb_pipedown.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipedown2.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipedown3.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup2.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup3.Bounds))
             {
                 birdvelocity = 0; groundspeed = 0; gametimer.Stop();
@@ -201,6 +247,7 @@ namespace FlappyBird
                 Gamestarted = false;
             }
 
+            // Анимация смены скина птицы
             string prefix = "bird"; if (selectedSkin == 2) prefix = "redbird"; if (selectedSkin == 3) prefix = "bluebird";
             try
             {
@@ -213,9 +260,19 @@ namespace FlappyBird
             }
         }
 
+        /// <summary>
+        /// Обработчик нажатия клавиши пробел для прыжка птицы.
+        /// </summary>
         private void Form1_KeyDown(object sender, KeyEventArgs e) { if (e.KeyCode == Keys.Space) birdvelocity = jumpspeed; }
+
+        /// <summary>
+        /// Обработчик клика мыши для прыжка птицы.
+        /// </summary>
         private void Form1_MouseDown(object sender, MouseEventArgs e) { if (e.Button == MouseButtons.Left && Gamestarted) birdvelocity = jumpspeed; }
 
+        /// <summary>
+        /// Запускает новую игру, сбрасывает счет и скрывает элементы меню.
+        /// </summary>
         private void StartGame_Click(object sender, EventArgs e)
         {
             ApplySettings();
@@ -246,6 +303,9 @@ namespace FlappyBird
             OnKeyDown(new KeyEventArgs(Keys.Space));
         }
 
+        /// <summary>
+        /// Открывает форму настроек и применяет изменения после ее закрытия.
+        /// </summary>
         private void SettingsButton_Click(object sender, EventArgs e)
         {
             Form2 form2 = new Form2();
@@ -253,8 +313,14 @@ namespace FlappyBird
             ApplySettings();
         }
 
+        /// <summary>
+        /// Перезапускает игру после проигрыша, вызывая метод старта.
+        /// </summary>
         private void PlayAgain_Click(object sender, EventArgs e) { StartGame_Click(sender, e); }
 
+        /// <summary>
+        /// Возвращает игрока в главное меню, скрывая игровые элементы.
+        /// </summary>
         private void menu_Click(object sender, EventArgs e)
         {
             Gamestarted = false;
@@ -268,6 +334,9 @@ namespace FlappyBird
             pb_coin.Visible = false;
         }
 
+        /// <summary>
+        /// Полностью закрывает приложение.
+        /// </summary>
         private void ExitButton_Click(object sender, EventArgs e) { Application.Exit(); }
     }
 }
