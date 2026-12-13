@@ -18,6 +18,11 @@ namespace FlappyBird
         private WindowsMediaPlayer wmp = new WindowsMediaPlayer();
 
         /// <summary>
+        /// Плеер для воспроизведения коротких звуковых эффектов (прыжок, удар, монета).
+        /// </summary>
+        private WindowsMediaPlayer soundPlayer = new WindowsMediaPlayer();
+
+        /// <summary>
         /// Менеджер настроек игры.
         /// </summary>
         private SettingsManager settings = new SettingsManager();
@@ -130,15 +135,37 @@ namespace FlappyBird
                 Console.WriteLine("Ошибка загрузки фона: " + ex.Message);
             }
 
-            // Запуск музыки
+            // Запуск фоновой музыки
             try
             {
-                if (Switch_Music && Volume_Music > 0) { wmp.URL = "ural_mountains-_1_.wav"; wmp.settings.volume = Volume_Music; wmp.controls.play(); }
+                if (Switch_Music && Volume_Music > 0)
+                {
+                    wmp.URL = "Home-Resonance.wav"; // ИСПРАВЛЕНО НАЗВАНИЕ МУЗЫКИ
+                    wmp.settings.volume = Volume_Music;
+                    wmp.controls.play();
+                }
                 else { wmp.controls.stop(); }
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Ошибка музыки: " + ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Воспроизводит короткий звуковой эффект.
+        /// </summary>
+        /// <param name="soundFile">Имя файла со звуком (например, "jump.wav").</param>
+        private void PlaySound(string soundFile)
+        {
+            try
+            {
+                soundPlayer.URL = soundFile;
+                soundPlayer.controls.play();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Ошибка звука: " + ex.Message);
             }
         }
 
@@ -166,6 +193,7 @@ namespace FlappyBird
                 if (fb_bird.Bounds.IntersectsWith(pb_coin.Bounds))
                 {
                     coin_active = false; pb_coin.Visible = false; game_score += 5; score.Text = Convert.ToString(game_score);
+                    PlaySound("coin.wav"); // ЗВУК МОНЕТКИ
                 }
                 if (pb_coin.Left < -50) { coin_active = false; pb_coin.Visible = false; }
             }
@@ -236,6 +264,7 @@ namespace FlappyBird
             {
                 fb_bird.Top = fb_ground.Top - fb_bird.Height;
                 birdvelocity = 0; groundspeed = 0; gametimer.Stop();
+                PlaySound("hit.wav"); // ЗВУК СМЕРТИ
                 PlayAgain.Visible = true; menu.Visible = true;
                 Gamestarted = false;
             }
@@ -243,6 +272,7 @@ namespace FlappyBird
             if (fb_bird.Bounds.IntersectsWith(fb_pipedown.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipedown2.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipedown3.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup2.Bounds) || fb_bird.Bounds.IntersectsWith(fb_pipeup3.Bounds))
             {
                 birdvelocity = 0; groundspeed = 0; gametimer.Stop();
+                PlaySound("hit.wav"); // ЗВУК СМЕРТИ
                 PlayAgain.Visible = true; menu.Visible = true;
                 Gamestarted = false;
             }
@@ -263,12 +293,26 @@ namespace FlappyBird
         /// <summary>
         /// Обработчик нажатия клавиши пробел для прыжка птицы.
         /// </summary>
-        private void Form1_KeyDown(object sender, KeyEventArgs e) { if (e.KeyCode == Keys.Space) birdvelocity = jumpspeed; }
+        private void Form1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Space)
+            {
+                birdvelocity = jumpspeed;
+                PlaySound("jump.wav"); // ЗВУК ПРЫЖКА
+            }
+        }
 
         /// <summary>
         /// Обработчик клика мыши для прыжка птицы.
         /// </summary>
-        private void Form1_MouseDown(object sender, MouseEventArgs e) { if (e.Button == MouseButtons.Left && Gamestarted) birdvelocity = jumpspeed; }
+        private void Form1_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left && Gamestarted)
+            {
+                birdvelocity = jumpspeed;
+                PlaySound("jump.wav"); // ЗВУК ПРЫЖКА
+            }
+        }
 
         /// <summary>
         /// Запускает новую игру, сбрасывает счет и скрывает элементы меню.
