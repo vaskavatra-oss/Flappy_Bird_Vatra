@@ -8,73 +8,73 @@ using WMPLib;
 namespace FlappyBird
 {
     /// <summary>
-    /// Главная форма игры, содержащая основную игровую логику и интерфейс.
+    /// Главная форма игры, содержащая основную игровую логику и интерфейс
     /// </summary>
     public partial class Form1 : Form
     {
         /// <summary>
-        /// Плеер для воспроизведения фоновой музыки.
+        /// Плеер для воспроизведения фоновой музыки
         /// </summary>
         private WindowsMediaPlayer wmp = new WindowsMediaPlayer();
 
         /// <summary>
-        /// Плеер для воспроизведения коротких звуковых эффектов (прыжок, удар, монета).
+        /// Плеер для воспроизведения коротких звуковых эффектов (прыжок, удар, монета)
         /// </summary>
         private WindowsMediaPlayer soundPlayer = new WindowsMediaPlayer();
 
         /// <summary>
-        /// Менеджер настроек игры.
+        /// Менеджер настроек игры
         /// </summary>
         private SettingsManager settings = new SettingsManager();
 
         /// <summary>
-        /// Массив параметров сложности: высоты проемов, скорости и т.д.
+        /// Массив параметров сложности: высоты проемов, скорости и т.д
         /// </summary>
         static int[] difficults = { 50, 150, 1, -9, 150, 80, 150, 1, -9, 130, 100, 150, 1, -9, 110 };
 
-        /// <summary>Сила гравитации.</summary>
+        /// <summary>Сила гравитации</summary>
         int gravityspeed = 1;
-        /// <summary>Сила прыжка птицы.</summary>
+        /// <summary>Сила прыжка птицы</summary>
         int jumpspeed = -9;
-        /// <summary>Текущая скорость птицы.</summary>
+        /// <summary>Текущая скорость птицы</summary>
         int birdvelocity = 0;
-        /// <summary>Скорость движения земли и труб.</summary>
+        /// <summary>Скорость движения земли и труб</summary>
         int groundspeed = 0;
-        /// <summary>Флаг, указывающий, идет ли игра прямо сейчас.</summary>
+        /// <summary>Флаг, указывающий, идет ли игра прямо сейчас</summary>
         bool Gamestarted = false;
 
-        /// <summary>Текущий счет игрока.</summary>
+        /// <summary>Текущий счет игрока</summary>
         int game_score = 0;
 
-        /// <summary>Флаг для подсчета очков за первую трубу.</summary>
+        /// <summary>Флаг для подсчета очков за первую трубу</summary>
         bool score_count1 = true;
-        /// <summary>Флаг для подсчета очков за вторую трубу.</summary>
+        /// <summary>Флаг для подсчета очков за вторую трубу</summary>
         bool score_count2 = true;
-        /// <summary>Флаг для подсчета очков за третью трубу.</summary>
+        /// <summary>Флаг для подсчета очков за третью трубу</summary>
         bool score_count3 = true;
 
-        /// <summary>Текущий язык игры.</summary>
+        /// <summary>Текущий язык игры</summary>
         string language = "ru";
-        /// <summary>Флаг включения музыки.</summary>
+        /// <summary>Флаг включения музыки</summary>
         bool Switch_Music = true;
-        /// <summary>Громкость музыки.</summary>
+        /// <summary>Громкость музыки</summary>
         int Volume_Music = 50;
-        /// <summary>Текущий уровень сложности.</summary>
+        /// <summary>Текущий уровень сложности</summary>
         int Difficult = 1;
-        /// <summary>Размер проема между трубами.</summary>
+        /// <summary>Размер проема между трубами</summary>
         int flyby = 150;
-        /// <summary>Минимальная высота верхней трубы.</summary>
+        /// <summary>Минимальная высота верхней трубы</summary>
         int min_height = difficults[0];
-        /// <summary>Максимальная высота верхней трубы.</summary>
+        /// <summary>Максимальная высота верхней трубы</summary>
         int max_height = difficults[1];
-        /// <summary>Выбранный скин птицы.</summary>
+        /// <summary>Выбранный скин птицы</summary>
         int selectedSkin = 1;
 
-        /// <summary>Флаг активности монетки на экране.</summary>
+        /// <summary>Флаг активности монетки на экране</summary>
         bool coin_active = false;
 
         /// <summary>
-        /// Конструктор главной формы. Запускает инициализацию и загрузку настроек.
+        /// Конструктор главной формы. Запускает инициализацию и загрузку настроек
         /// </summary>
         public Form1()
         {
@@ -83,7 +83,7 @@ namespace FlappyBird
         }
 
         /// <summary>
-        /// Загружает настройки из файла и применяет их к игре (цвета, музыка, скин).
+        /// Загружает настройки из файла и применяет их к игре (цвета, музыка, скин)
         /// </summary>
         private void ApplySettings()
         {
@@ -123,7 +123,7 @@ namespace FlappyBird
                 StartGame.Text = "Play"; SettingsButton.Text = "Settings"; ExitButton.Text = "Exit"; PlayAgain.Text = "Play again"; menu.Text = "Menu";
             }
 
-            // Применение темы (фона)
+            // Применение темы
             try
             {
                 if (theme == "Night") this.BackgroundImage = Image.FromFile("flappy-bird-bg2.png");
@@ -140,7 +140,7 @@ namespace FlappyBird
             {
                 if (Switch_Music && Volume_Music > 0)
                 {
-                    wmp.URL = "Home-Resonance.wav"; // ИСПРАВЛЕНО НАЗВАНИЕ МУЗЫКИ
+                    wmp.URL = "Home-Resonance.wav";
                     wmp.settings.volume = Volume_Music;
                     wmp.controls.play();
                 }
@@ -153,9 +153,9 @@ namespace FlappyBird
         }
 
         /// <summary>
-        /// Воспроизводит короткий звуковой эффект.
+        /// Воспроизводит короткий звуковой эффект
         /// </summary>
-        /// <param name="soundFile">Имя файла со звуком (например, "jump.wav").</param>
+        /// <param name="soundFile"
         private void PlaySound(string soundFile)
         {
             try
@@ -170,7 +170,7 @@ namespace FlappyBird
         }
 
         /// <summary>
-        /// Основной игровой цикл. Вызывается таймером для обновления физики, спавна труб и подсчета очков.
+        /// Основной игровой цикл. Вызывается таймером для обновления физики, спавна труб и подсчета очков
         /// </summary>
         private void gametimer_Tick(object sender, EventArgs e)
         {
@@ -291,7 +291,7 @@ namespace FlappyBird
         }
 
         /// <summary>
-        /// Обработчик нажатия клавиши пробел для прыжка птицы.
+        /// Обработчик нажатия клавиши пробел для прыжка птицы
         /// </summary>
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
@@ -303,7 +303,7 @@ namespace FlappyBird
         }
 
         /// <summary>
-        /// Обработчик клика мыши для прыжка птицы.
+        /// Обработчик клика мыши для прыжка птицы
         /// </summary>
         private void Form1_MouseDown(object sender, MouseEventArgs e)
         {
@@ -315,7 +315,7 @@ namespace FlappyBird
         }
 
         /// <summary>
-        /// Запускает новую игру, сбрасывает счет и скрывает элементы меню.
+        /// Запускает новую игру, сбрасывает счет и скрывает элементы меню
         /// </summary>
         private void StartGame_Click(object sender, EventArgs e)
         {
@@ -348,7 +348,7 @@ namespace FlappyBird
         }
 
         /// <summary>
-        /// Открывает форму настроек и применяет изменения после ее закрытия.
+        /// Открывает форму настроек и применяет изменения после ее закрытия
         /// </summary>
         private void SettingsButton_Click(object sender, EventArgs e)
         {
@@ -358,12 +358,12 @@ namespace FlappyBird
         }
 
         /// <summary>
-        /// Перезапускает игру после проигрыша, вызывая метод старта.
+        /// Перезапускает игру после проигрыша, вызывая метод старта
         /// </summary>
         private void PlayAgain_Click(object sender, EventArgs e) { StartGame_Click(sender, e); }
 
         /// <summary>
-        /// Возвращает игрока в главное меню, скрывая игровые элементы.
+        /// Возвращает игрока в главное меню, скрывая игровые элементы
         /// </summary>
         private void menu_Click(object sender, EventArgs e)
         {
@@ -379,7 +379,7 @@ namespace FlappyBird
         }
 
         /// <summary>
-        /// Полностью закрывает приложение.
+        /// Полностью закрывает приложение
         /// </summary>
         private void ExitButton_Click(object sender, EventArgs e) { Application.Exit(); }
     }
